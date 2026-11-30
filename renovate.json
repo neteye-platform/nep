@@ -1,4 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>neteye-platform/repo-commons"]
+  "description": "TODO: remove rebaseWhen when we start merging all Renovate PRs.",
+  "extends": ["github>neteye-platform/repo-commons"],
+  "rebaseWhen": "conflicted"
 }
