@@ -1,6 +1,6 @@
 # Overview
 
-This dashboard helps you (IT operation user) to see and filter the NetEye Event 
+This dashboard helps you (IT operation user) to see and filter the NetEye Event
 Overview from a Grafana Dashboard using quick filters and Time Range selection.
 
 # Dashboard Output
