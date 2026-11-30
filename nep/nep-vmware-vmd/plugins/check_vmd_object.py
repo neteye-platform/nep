@@ -3100,6 +3100,7 @@ try:
     print(output)
 
 except SystemExit:
+    # Ignore inner exits: the finally block exits with return_value.
     pass
 except Exception as e:
     print(NagiosMetricStatus.unknown.name + " - " + str(e))
@@ -3111,6 +3112,7 @@ finally:
         if connection:
             connection.close()
     except Exception:
+        # Best-effort cleanup: a failed close must not change the check result.
         pass
 
     sys.exit(return_value.value)

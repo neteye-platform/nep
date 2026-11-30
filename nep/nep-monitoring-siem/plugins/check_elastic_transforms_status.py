@@ -13,15 +13,11 @@ import json
 import requests
 import sys
 
-# Disable warning for Self Signed Certs
-import urllib3
-
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
-
 headers = {"Content-Type": "application/json"}
 cert_path = "/neteye/local/elasticsearch/conf/monitoring-certs/certs/"
 cert_file = "NetEyeElasticCheck.crt.pem"
 key_file = "private/NetEyeElasticCheck.key.pem"
+system_ca_bundle = "/etc/pki/tls/certs/ca-bundle.crt"
 
 elasticsearch_url = "https://elasticsearch.neteyelocal:9200"
 tornado_url = "http://httpd.neteyelocal:8080/event/"
@@ -93,13 +89,17 @@ message = ""
 
 transforms = []
 
+# Tornado expects the webhook token as the "token" query parameter.
+tornado_session = requests.Session()
+tornado_session.params = {"token": secret}
+
 try:
     # This allows to perform a batch operation and retrieve all transforms since default size allowed is 100
     while True:
         response = requests.get(
             f"{elasticsearch_url}/_transform/_stats?size={SIZE}&from={FROM}",
             cert=(f"{cert_path}{cert_file}", f"{cert_path}{key_file}"),
-            verify=False,
+            verify=system_ca_bundle,
             timeout=120,
         )
 
@@ -129,11 +129,11 @@ try:
 
     for t in transforms:
         # Send data to Tornado
-        request = requests.post(
-            f"{tornado_url}{webhook}?token={secret}",
+        # Tornado webhook collector has no HTTPS endpoint on the internal network.
+        request = tornado_session.post(
+            f"{tornado_url}{webhook}",  # nosemgrep: python.lang.security.audit.insecure-transport.requests.request-session-with-http.request-session-with-http
             data=json.dumps(t),
             headers=headers,
-            verify=False,
         )
         if request.status_code == 200:
             logging.debug(f"Webhook for {t['id']} sent to Tornado")
