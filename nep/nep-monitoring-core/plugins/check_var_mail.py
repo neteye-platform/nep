@@ -110,7 +110,7 @@ def fmt(number):
     """Number for perfdata: integer when it has no decimals (50, not 50.0)."""
     if float(number).is_integer():
         return str(int(number))
-    return "%.2f" % number
+    return "{:.2f}".format(number)
 
 
 def evaluate(value, warning, critical):
@@ -125,8 +125,8 @@ def describe_error(exc):
     if isinstance(exc, CheckError):
         return str(exc)
     if isinstance(exc, PermissionError):
-        return "permission denied: %s" % exc
-    return "%s: %s" % (type(exc).__name__, exc)
+        return "permission denied: {}".format(exc)
+    return "{}: {}".format(type(exc).__name__, exc)
 
 
 def _raise(exc):
@@ -167,14 +167,14 @@ def mailbox_stats(user):
             fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
         except FileNotFoundError:
             continue
-        except OSError as exc:
+        except OSError:
             if os.path.islink(path):
-                raise CheckError("%s is a symlink: not read" % path)
-            raise exc
+                raise CheckError("{} is a symlink: not read".format(path))
+            raise
         st = os.fstat(fd)
         if not stat.S_ISREG(st.st_mode):
             os.close(fd)
-            raise CheckError("%s is not a regular file: not read" % path)
+            raise CheckError("{} is not a regular file: not read".format(path))
         with os.fdopen(fd, "rb") as fh:
             count = sum(1 for line in fh if line.startswith(b"From "))
         return count, st.st_size / (1024 * 1024)
@@ -193,37 +193,41 @@ def check(mode, user, warning, critical):
                 " (directory missing)",
             )
         value, label = sum(queues.values()), "postfix_queue"
-        message = "%d undelivered messages in the Postfix queue, %.1f MB (%s)%s" % (
-            value,
-            size_mb,
-            ", ".join("%s %d" % (q, queues[q]) for q in POSTFIX_QUEUES),
-            note,
+        message = (
+            "{} undelivered messages in the Postfix queue, {:.1f} MB ({}){}".format(
+                value,
+                size_mb,
+                ", ".join("{} {}".format(q, queues[q]) for q in POSTFIX_QUEUES),
+                note,
+            )
         )
-        extra = "".join(" postfix_%s=%d;;;0" % (q, queues[q]) for q in POSTFIX_QUEUES)
-        extra += " postfix_queue_size_mb=%sMB;;;0" % fmt(size_mb)
+        extra = "".join(
+            " postfix_{}={};;;0".format(q, queues[q]) for q in POSTFIX_QUEUES
+        )
+        extra += " postfix_queue_size_mb={}MB;;;0".format(fmt(size_mb))
     else:  # mailbox
         value, size_mb = mailbox_stats(user)
-        label = "mail_queue_%s" % user  # USER_RE: already a valid perfdata label
-        message = "%d messages in the local mailbox of '%s' (%.1f MB)" % (
+        label = "mail_queue_{}".format(user)  # USER_RE: already a valid perfdata label
+        message = "{} messages in the local mailbox of '{}' ({:.1f} MB)".format(
             value,
             user,
             size_mb,
         )
-        extra = " %s_size_mb=%sMB;;;0" % (label, fmt(size_mb))
+        extra = " {}_size_mb={}MB;;;0".format(label, fmt(size_mb))
     status = evaluate(value, warning, critical)
-    perfdata = "%s=%s;%s;%s;0%s" % (
+    perfdata = "{}={};{};{};0{}".format(
         label,
         fmt(value),
         fmt(warning),
         fmt(critical),
         extra,
     )
-    return status, "%s - %s | %s" % (STATUS_LABEL[status], message, perfdata)
+    return status, "{} - {} | {}".format(STATUS_LABEL[status], message, perfdata)
 
 
 def user_name(value):
     if not USER_RE.fullmatch(value):
-        raise argparse.ArgumentTypeError("invalid user name '%s'" % value)
+        raise argparse.ArgumentTypeError("invalid user name '{}'".format(value))
     return value
 
 
@@ -233,7 +237,7 @@ class PluginArgumentParser(argparse.ArgumentParser):
 
     def error(self, message):
         self.print_usage(sys.stdout)
-        print("UNKNOWN - invalid arguments: %s (see --help)" % message)
+        print("UNKNOWN - invalid arguments: {} (see --help)".format(message))
         sys.exit(UNKNOWN)
 
 
@@ -260,7 +264,7 @@ def build_parser():
         "--user",
         type=user_name,
         default=DEFAULT_USER,
-        help="mailbox owner, --mode mailbox (default %s)" % DEFAULT_USER,
+        help="mailbox owner, --mode mailbox (default {})".format(DEFAULT_USER),
     )
     parser.add_argument(
         "-w",
@@ -290,7 +294,7 @@ def main(argv=None):
     try:
         status, output = check(args.mode, args.user, warning, critical)
     except Exception as exc:
-        print("UNKNOWN - %s" % describe_error(exc))
+        print("UNKNOWN - {}".format(describe_error(exc)))
         return UNKNOWN
     print(output)
     return status

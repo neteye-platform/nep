@@ -223,11 +223,24 @@ at the next NEP Package update_:
 
 #### /var saturation checks
 
-Service Set `nx-ss-neteye-endpoint-var-saturation` is assigned to the same NetEye Endpoints as `nx-ss-neteye-endpoint-basic-performance` and checks, every 15 minutes, what can fill `/var` on a NetEye node: ABRT crash reports, the Postfix queue, the local mailbox of `nobody` and the cron jobs whose output is mailed by cron.
+Service Set `nx-ss-neteye-endpoint-var-saturation` is assigned to the same
+NetEye Endpoints as `nx-ss-neteye-endpoint-basic-performance` and checks, every
+15 minutes, what can fill `/var` on a NetEye node: ABRT crash reports, the
+Postfix queue, the local mailbox of `nobody` and the cron jobs whose output is
+mailed by cron.
 
-These files are readable by root only, so Icinga runs the plugins (`check_var_abrt.py`, `check_var_mail.py`, `check_var_cron.py`) as root through `sudo`. The rule is written on every node, except Elastic-only nodes, to `/etc/sudoers.d/nep-monitoring-core-var-saturation` by the setup script `create_var_saturation_sudoers.sh`, at every install and update of this NEP. The rule cannot restrict the arguments, so the plugins have no option naming a file or a directory: they accept only the mode, the thresholds and the mailbox user (a user name; the mailbox is never read through a symlink).
+These files are readable by root only, so Icinga runs the plugins
+(`check_var_abrt.py`, `check_var_mail.py`, `check_var_cron.py`) as root through
+`sudo`. The rule is written on every node, except Elastic-only nodes, to
+`/etc/sudoers.d/nep-monitoring-core-var-saturation` by the setup script
+`create_var_saturation_sudoers.sh`, at every install and update of this NEP. The
+rule cannot restrict the arguments, so the plugins have no option naming a file
+or a directory: they accept only the mode, the thresholds and the mailbox user
+(a user name; the mailbox is never read through a symlink).
 
-The thresholds can be changed per service with the fields `nx_var_saturation_warning` and `nx_var_saturation_critical`; when empty, the defaults of the plugin apply. Every plugin prints its manual with `--help`.
+The thresholds can be changed per service with the fields
+`nx_var_saturation_warning` and `nx_var_saturation_critical`; when empty, the
+defaults of the plugin apply. Every plugin prints its manual with `--help`.
 
 #### Notification
 

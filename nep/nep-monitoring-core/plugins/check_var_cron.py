@@ -139,7 +139,7 @@ def fmt(number):
     """Number for perfdata: integer when it has no decimals (50, not 50.0)."""
     if float(number).is_integer():
         return str(int(number))
-    return "%.2f" % number
+    return "{:.2f}".format(number)
 
 
 def evaluate(value, warning, critical):
@@ -152,10 +152,10 @@ def evaluate(value, warning, critical):
 
 def describe_error(exc):
     if isinstance(exc, PermissionError):
-        return "permission denied: %s" % exc
+        return "permission denied: {}".format(exc)
     if isinstance(exc, FileNotFoundError):
-        return "path not found: %s" % exc
-    return "%s: %s" % (type(exc).__name__, exc)
+        return "path not found: {}".format(exc)
+    return "{}: {}".format(type(exc).__name__, exc)
 
 
 # --------------------------------------------------------------------------
@@ -380,7 +380,7 @@ def _read_balanced(s, i, open_ch):
             if depth == 0:
                 return i + 1
         i += 1
-    raise ShellParseError("unbalanced %s" % open_ch)
+    raise ShellParseError("unbalanced {}".format(open_ch))
 
 
 def _skip_heredoc_bodies(s, i, heredocs):
@@ -547,21 +547,21 @@ class _ShellParser:
         if tok is None:
             return ShellParseError("unexpected end of input")
         return ShellParseError(
-            "unexpected '%s'" % ("newline" if tok.value == "\n" else tok.value),
+            "unexpected '{}'".format("newline" if tok.value == "\n" else tok.value),
             tok.line,
         )
 
     def expect_word(self, word):
         if not self.at_word(word):
             if self.peek() is None:
-                raise ShellParseError("missing '%s'" % word)
+                raise ShellParseError("missing '{}'".format(word))
             raise self.unexpected()
         self.take()
 
     def expect_op(self, op):
         if not self.at_op(op):
             if self.peek() is None:
-                raise ShellParseError("missing '%s'" % op)
+                raise ShellParseError("missing '{}'".format(op))
             raise self.unexpected()
         self.take()
 
@@ -621,13 +621,15 @@ class _ShellParser:
         tok = self.take()
         target = self.take()
         if target is None or target.kind != "W":
-            raise ShellParseError("missing target after '%s'" % tok.value, tok.line)
+            raise ShellParseError(
+                "missing target after '{}'".format(tok.value), tok.line
+            )
         return (tok.fd, tok.value, target.value)
 
     def skip_until_word(self, word):
         while not self.at_word(word):
             if self.take() is None:
-                raise ShellParseError("missing '%s'" % word)
+                raise ShellParseError("missing '{}'".format(word))
 
     def parse_function(self, name):
         self.skip_newlines()
@@ -773,7 +775,7 @@ def _redirect_target(word, fds):
     if target == "/dev/null":
         return "null"
     for fd in (1, 2):
-        if target in ("/dev/fd/%d" % fd, ("/dev/stdout", "/dev/stderr")[fd - 1]):
+        if target in ("/dev/fd/{}".format(fd), ("/dev/stdout", "/dev/stderr")[fd - 1]):
             return fds.get(fd, "cron")
     return "file"
 
@@ -893,21 +895,26 @@ def analyze_shell(source, show_lines=False):
     reported (fail-safe)."""
 
     def where(exc):
-        return " at line %d" % exc.line if show_lines and exc.line else ""
+        return " at line {}".format(exc.line) if show_lines and exc.line else ""
 
     try:
         tree = _ShellParser(shell_tokenize(source)).parse()
     except ShellParseError as exc:
         return (
             [
-                "shell syntax error (%s%s): the shell's error message is mailed"
-                % (exc, where(exc))
+                "shell syntax error ({}{}): the shell's error message is mailed".format(
+                    exc, where(exc)
+                )
             ],
             [],
         )
     except ShellUnsupported as exc:
         return (
-            ["not analysable (%s%s): add an explicit redirection" % (exc, where(exc))],
+            [
+                "not analysable ({}{}): add an explicit redirection".format(
+                    exc, where(exc)
+                )
+            ],
             [],
         )
     ev = _ShellEvaluation()
@@ -919,12 +926,14 @@ def analyze_shell(source, show_lines=False):
         if stream not in grouped[key]:
             grouped[key].append(stream)
     outputs = [
-        "%s of '%s'%s" % ("+".join(streams), name, " (line %d)" % line if line else "")
+        "{} of '{}'{}".format(
+            "+".join(streams), name, " (line {})".format(line) if line else ""
+        )
         for (name, line), streams in grouped.items()
     ]
     if len(outputs) > MAX_REPORTED_OUTPUTS:
         extra = len(outputs) - MAX_REPORTED_OUTPUTS
-        outputs = outputs[:MAX_REPORTED_OUTPUTS] + ["... and %d more" % extra]
+        outputs = outputs[:MAX_REPORTED_OUTPUTS] + ["... and {} more".format(extra)]
     return outputs, ev.run_parts
 
 
@@ -962,7 +971,7 @@ def cronie_refusal(path, user=None):
     if not stat.S_ISREG(st.st_mode):
         return "not a regular file"
     if (st.st_mode & 0o7533) != 0o400:
-        return "bad file mode %04o" % stat.S_IMODE(st.st_mode)
+        return "bad file mode {:04o}".format(stat.S_IMODE(st.st_mode))
     if user is None:
         if st.st_uid != 0:
             return "wrong file owner (must be root)"
@@ -970,7 +979,7 @@ def cronie_refusal(path, user=None):
     try:
         pw = pwd.getpwnam(user)
     except KeyError:
-        return "no passwd entry for user '%s'" % user
+        return "no passwd entry for user '{}'".format(user)
     if st.st_uid not in (0, pw.pw_uid):
         return "wrong file owner"
     if st.st_nlink != 1:
@@ -1067,7 +1076,7 @@ def parse_cron_job(line, kind):
 def _read_name_list(path):
     try:
         with open(path, "r", errors="replace") as fh:
-            return set(line.rstrip("\n") for line in fh)
+            return {line.rstrip("\n") for line in fh}
     except OSError:
         return None
 
@@ -1125,10 +1134,12 @@ def analyze_script(path):
         return ["not analysable (binary executable): whatever it prints is mailed"]
     if interpreter not in SHELL_INTERPRETERS:
         return [
-            "not analysable (%s script): whatever it prints is mailed" % interpreter
+            "not analysable ({} script): whatever it prints is mailed".format(
+                interpreter
+            )
         ]
     if os.path.getsize(path) > MAX_SCRIPT_SIZE:
-        return ["not analysable (larger than %d KiB)" % (MAX_SCRIPT_SIZE // 1024)]
+        return ["not analysable (larger than {} KiB)".format(MAX_SCRIPT_SIZE // 1024)]
     with open(path, "r", errors="replace") as fh:
         source = fh.read()
     outputs = analyze_shell(source, show_lines=True)[0]
@@ -1138,7 +1149,7 @@ def analyze_script(path):
         w.startswith("-") and not w.startswith("--") and "x" in w
         for w in shebang.split()[1:]
     ):
-        outputs.insert(0, "trace on stderr of '%s' (shebang -x)" % interpreter)
+        outputs.insert(0, "trace on stderr of '{}' (shebang -x)".format(interpreter))
     return outputs
 
 
@@ -1186,14 +1197,16 @@ def scan_cron_risks():
             for directory, reaches_cron, _line in invocations:
                 if reaches_cron and os.path.isabs(directory):
                     run_parts.setdefault(
-                        os.path.normpath(directory), (user, "%s:%d" % (path, lineno))
+                        os.path.normpath(directory),
+                        (user, "{}:{}".format(path, lineno)),
                     )
             if outputs and not pristine:
                 if kind != "anacron" and command != original.replace("\\%", "%"):
                     outputs.insert(
                         0,
-                        "unescaped '%%' ends the command, cron runs only '%s'"
-                        % command.strip(),
+                        "unescaped '%' ends the command, cron runs only '{}'".format(
+                            command.strip()
+                        ),
                     )
                 problems.append(
                     {
@@ -1213,14 +1226,14 @@ def scan_cron_risks():
             try:
                 outputs = analyze_script(script)
             except OSError as exc:
-                outputs = ["not analysable (%s)" % describe_error(exc)]
+                outputs = ["not analysable ({})".format(describe_error(exc))]
             if outputs:
                 problems.append(
                     {
                         "file": script,
                         "line": None,
                         "user": user,
-                        "command": "run by run-parts %s (%s)" % (directory, origin),
+                        "command": "run by run-parts {} ({})".format(directory, origin),
                         "outputs": outputs,
                     }
                 )
@@ -1234,28 +1247,33 @@ def scan_cron_risks():
 
 def render(problems, refused, warning, critical):
     status = evaluate(len(problems), warning, critical)
-    perfdata = "cron_risky=%d;%s;%s;0 cron_refused=%d;;;0" % (
+    perfdata = "cron_risky={};{};{};0 cron_refused={};;;0".format(
         len(problems),
         fmt(warning),
         fmt(critical),
         len(refused),
     )
     lines = [
-        "%s - %d cron jobs/scripts whose output is mailed by cron | %s"
-        % (STATUS_LABEL[status], len(problems), perfdata)
+        "{} - {} cron jobs/scripts whose output is mailed by cron | {}".format(
+            STATUS_LABEL[status], len(problems), perfdata
+        )
     ]
     if problems:
         lines.append("")
         lines.append("Cron jobs and run-parts scripts whose output is mailed by cron:")
         for p in problems:
-            where = p["file"] if p["line"] is None else "%s:%d" % (p["file"], p["line"])
-            lines.append("  - %s (user: %s) -> %s" % (where, p["user"], p["command"]))
-            lines.append("      reaches cron: %s" % ", ".join(p["outputs"]))
+            where = (
+                p["file"] if p["line"] is None else "{}:{}".format(p["file"], p["line"])
+            )
+            lines.append(
+                "  - {} (user: {}) -> {}".format(where, p["user"], p["command"])
+            )
+            lines.append("      reaches cron: {}".format(", ".join(p["outputs"])))
     if refused:
         lines.append("")
         lines.append("Crontabs refused by cronie (their jobs never run):")
         for r in refused:
-            lines.append("  - %s: %s" % (r["file"], r["reason"]))
+            lines.append("  - {}: {}".format(r["file"], r["reason"]))
     return status, "\n".join(lines)
 
 
@@ -1265,7 +1283,7 @@ class PluginArgumentParser(argparse.ArgumentParser):
 
     def error(self, message):
         self.print_usage(sys.stdout)
-        print("UNKNOWN - invalid arguments: %s (see --help)" % message)
+        print("UNKNOWN - invalid arguments: {} (see --help)".format(message))
         sys.exit(UNKNOWN)
 
 
@@ -1285,8 +1303,9 @@ def build_parser():
         type=float,
         default=DEFAULT_WARNING,
         metavar="N",
-        help="WARNING threshold on the number of findings (default %d)"
-        % DEFAULT_WARNING,
+        help="WARNING threshold on the number of findings (default {})".format(
+            DEFAULT_WARNING
+        ),
     )
     parser.add_argument(
         "-c",
@@ -1294,8 +1313,9 @@ def build_parser():
         type=float,
         default=DEFAULT_CRITICAL,
         metavar="N",
-        help="CRITICAL threshold on the number of findings (default %d)"
-        % DEFAULT_CRITICAL,
+        help="CRITICAL threshold on the number of findings (default {})".format(
+            DEFAULT_CRITICAL
+        ),
     )
     return parser
 
@@ -1305,7 +1325,7 @@ def main(argv=None):
     try:
         problems, refused = scan_cron_risks()
     except Exception as exc:
-        print("UNKNOWN - %s" % describe_error(exc))
+        print("UNKNOWN - {}".format(describe_error(exc)))
         return UNKNOWN
     status, output = render(problems, refused, args.warning, args.critical)
     print(output)

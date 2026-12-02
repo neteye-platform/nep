@@ -78,7 +78,7 @@ def fmt(number):
     """Number for perfdata: integer when it has no decimals (50, not 50.0)."""
     if float(number).is_integer():
         return str(int(number))
-    return "%.2f" % number
+    return "{:.2f}".format(number)
 
 
 def evaluate(value, warning, critical):
@@ -91,8 +91,8 @@ def evaluate(value, warning, critical):
 
 def describe_error(exc):
     if isinstance(exc, PermissionError):
-        return "permission denied: %s" % exc
-    return "%s: %s" % (type(exc).__name__, exc)
+        return "permission denied: {}".format(exc)
+    return "{}: {}".format(type(exc).__name__, exc)
 
 
 def _raise(exc):
@@ -132,19 +132,21 @@ def check(mode, warning, critical):
         value = size_reports_mb(ABRT_PATH)
     if mode == "count":
         unit, label = "", "abrt_reports"
-        message = "%d ABRT reports in %s%s" % (value, ABRT_PATH, note)
+        message = "{} ABRT reports in {}{}".format(value, ABRT_PATH, note)
     else:
         unit, label = "MB", "abrt_size_mb"
-        message = "%.1f MB used by ABRT reports in %s%s" % (value, ABRT_PATH, note)
+        message = "{:.1f} MB used by ABRT reports in {}{}".format(
+            value, ABRT_PATH, note
+        )
     status = evaluate(value, warning, critical)
-    perfdata = "%s=%s%s;%s;%s;0" % (
+    perfdata = "{}={}{};{};{};0".format(
         label,
         fmt(value),
         unit,
         fmt(warning),
         fmt(critical),
     )
-    return status, "%s - %s | %s" % (STATUS_LABEL[status], message, perfdata)
+    return status, "{} - {} | {}".format(STATUS_LABEL[status], message, perfdata)
 
 
 class PluginArgumentParser(argparse.ArgumentParser):
@@ -153,7 +155,7 @@ class PluginArgumentParser(argparse.ArgumentParser):
 
     def error(self, message):
         self.print_usage(sys.stdout)
-        print("UNKNOWN - invalid arguments: %s (see --help)" % message)
+        print("UNKNOWN - invalid arguments: {} (see --help)".format(message))
         sys.exit(UNKNOWN)
 
 
@@ -203,7 +205,7 @@ def main(argv=None):
     try:
         status, output = check(args.mode, warning, critical)
     except Exception as exc:
-        print("UNKNOWN - %s" % describe_error(exc))
+        print("UNKNOWN - {}".format(describe_error(exc)))
         return UNKNOWN
     print(output)
     return status
