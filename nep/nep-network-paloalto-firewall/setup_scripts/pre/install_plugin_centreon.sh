@@ -11,6 +11,7 @@ SETUP_LIBRARY=${NEP_STAGE_DIR}/setup/library
 ##########################################
 function install_plugin() {
     dnf --enablerepo=centreon-*-stable* install -y  centreon-plugin-Network-Firewalls-Paloalto-Standard-Ssh
+    dnf --enablerepo=centreon-*-stable* install -y  centreon-plugin-Network-Firewalls-Paloalto-Standard-Snmp
     exit 0
 }
 

@@ -280,6 +280,96 @@
                     "zone": null
                 }
             }
+        },
+
+        "nx-ss-network-firewall-paloalto": {
+            "assign_filter": "host.vars.nx_enable_nep_ss=true&!\"nx-ss-network-firewall-paloalto\"=host.vars.nx_nep_ss_to_exclude&\"nx-ht-network-firewall-snmp\"=host.templates&host.vars.nx_hardware_vendor=%22paloalto%22",
+            "description": "Service Set providing common monitoring for Palo Alto firewalls. Included service checks:\r\n   environment\r\n   ha\r\n   interfaces\r\n   ipsec\r\n   licenses\r\n   system",
+            "object_name": "nx-ss-network-firewall-paloalto",
+            "object_type": "template",
+            "services": [
+                {
+                    "fields": [],
+                    "imports": [
+                        "nx-st-agentless-snmp-centreon-paloalto-cpu",
+                        "nx-st-type-custom"
+                    ],
+                    "object_name": "CPU",
+                    "object_type": "object",
+                    "uuid": "7b1dbd38-b7c9-46c4-8a92-36638d13eebc"
+                },
+                {
+                    "fields": [],
+                    "imports": [
+                        "nx-st-agentless-snmp-centreon-paloalto-cluster-status",
+                        "nx-st-type-custom"
+                    ],
+                    "object_name": "Cluster Status",
+                    "object_type": "object",
+                    "uuid": "fe94f849-6e51-4f68-8b22-eb2ce54d8ead"
+                },
+                {
+                    "fields": [],
+                    "imports": [
+                        "nx-st-agentless-snmp-centreon-paloalto-gp-usage",
+                        "nx-st-type-custom"
+                    ],
+                    "object_name": "Global Protect Tunnels",
+                    "object_type": "object",
+                    "uuid": "5f964acf-e8db-4511-81ce-e4af2ca9ce2f"
+                },
+                {
+                    "fields": [],
+                    "imports": [
+                        "nx-st-agentless-snmp-centreon-paloalto-hardware",
+                        "nx-st-type-custom"
+                    ],
+                    "object_name": "Hardware",
+                    "object_type": "object",
+                    "uuid": "a4eac00f-61f1-47ba-8a95-abe68d70a099"
+                },
+                {
+                    "fields": [],
+                    "imports": [
+                        "nx-st-agentless-snmp-centreon-paloalto-interfaces",
+                        "nx-st-type-custom"
+                    ],
+                    "object_name": "Interfaces",
+                    "object_type": "object",
+                    "uuid": "49b81f00-9d96-4b6e-b147-719f462fa83d"
+                },
+                {
+                    "fields": [],
+                    "imports": [
+                        "nx-st-agentless-snmp-centreon-paloalto-memory",
+                        "nx-st-type-custom"
+                    ],
+                    "object_name": "Memory",
+                    "object_type": "object",
+                    "uuid": "bf122669-5b3b-487c-a42a-6416917c036a"
+                },
+                {
+                    "fields": [],
+                    "imports": [
+                        "nx-st-agentless-snmp-centreon-paloalto-sessions",
+                        "nx-st-type-custom"
+                    ],
+                    "object_name": "Sessions",
+                    "object_type": "object",
+                    "uuid": "96a44717-9440-41a2-8bdf-530d463abbff"
+                },
+                {
+                    "fields": [],
+                    "imports": [
+                        "nx-st-agentless-snmp-centreon-paloalto-signatures",
+                        "nx-st-type-custom"
+                    ],
+                    "object_name": "Signatures",
+                    "object_type": "object",
+                    "uuid": "89d142d8-5806-431b-bba0-d0ea747b780f"
+                }
+            ],
+            "uuid": "a2e719a7-8f72-4856-bdb0-edf239f1d5d6"
         }
     }
 }
