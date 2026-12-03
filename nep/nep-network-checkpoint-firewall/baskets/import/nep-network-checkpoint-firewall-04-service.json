@@ -1,0 +1,500 @@
+{
+   "ServiceTemplate": {
+        "nx-st-agentless-snmp-centreon-checkpoint-connections": {
+            "check_command": "nx-c-centreon-checkpoint-connections",
+            "fields": [
+                {
+                    "datafield_id": 3969,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 3965,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 3966,
+                    "is_required": "n",
+                    "var_filter": null
+                }
+            ],
+            "imports": [
+                "nx-st-agentless-snmp-centreon"
+            ],
+            "object_name": "nx-st-agentless-snmp-centreon-checkpoint-connections",
+            "object_type": "template",
+            "uuid": "d31d1796-aab3-4485-82fe-afcb56d5c757"
+        },
+        "nx-st-agentless-snmp-centreon-checkpoint-cpu": {
+            "check_command": "nx-c-centreon-checkpoint-cpu",
+            "fields": [
+                {
+                    "datafield_id": 3954,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 3953,
+                    "is_required": "n",
+                    "var_filter": null
+                }
+            ],
+            "imports": [
+                "nx-st-agentless-snmp-centreon"
+            ],
+            "object_name": "nx-st-agentless-snmp-centreon-checkpoint-cpu",
+            "object_type": "template",
+            "uuid": "bd1ab7a1-473f-4f79-b84b-93bd3aef876f"
+        },
+        "nx-st-agentless-snmp-centreon-checkpoint-disk": {
+            "check_command": "nx-c-centreon-checkpoint-disk",
+            "fields": [
+                {
+                    "datafield_id": 3963,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 3959,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 3962,
+                    "is_required": "n",
+                    "var_filter": null
+                }
+            ],
+            "imports": [
+                "nx-st-agentless-snmp-centreon"
+            ],
+            "object_name": "nx-st-agentless-snmp-centreon-checkpoint-disk",
+            "object_type": "template",
+            "uuid": "9ac8578c-9c16-4ab9-a079-9cbaac4a7588"
+        },
+        "nx-st-agentless-snmp-centreon-checkpoint-hardware": {
+            "check_command": "nx-c-centreon-checkpoint-hardware",
+            "fields": [
+                {
+                    "datafield_id": 3972,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 3975,
+                    "is_required": "n",
+                    "var_filter": null
+                }
+            ],
+            "imports": [
+                "nx-st-agentless-snmp-centreon",
+                "nx-st-type-custom"
+            ],
+            "object_name": "nx-st-agentless-snmp-centreon-checkpoint-hardware",
+            "object_type": "template",
+            "uuid": "e002b35b-8e28-408c-b261-460759a10f81"
+        },
+        "nx-st-agentless-snmp-centreon-checkpoint-interfaces": {
+            "check_command": "nx-c-centreon-checkpoint-interfaces",
+            "fields": [
+                {
+                    "datafield_id": 3984,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 3995,
+                    "is_required": "n",
+                    "var_filter": null
+                }
+            ],
+            "imports": [
+                "nx-st-agentless-snmp-centreon",
+                "nx-st-active-centreon-plugin-retention"
+            ],
+            "object_name": "nx-st-agentless-snmp-centreon-checkpoint-interfaces",
+            "object_type": "template",
+            "uuid": "aa3e3c52-7030-4ddf-b40d-3b51e3884031"
+        },
+        "nx-st-agentless-snmp-centreon-checkpoint-memory": {
+            "check_command": "nx-c-centreon-checkpoint-memory",
+            "fields": [
+                {
+                    "datafield_id": 3957,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 3956,
+                    "is_required": "n",
+                    "var_filter": null
+                }
+            ],
+            "imports": [
+                "nx-st-agentless-snmp-centreon"
+            ],
+            "object_name": "nx-st-agentless-snmp-centreon-checkpoint-memory",
+            "object_type": "template",
+            "uuid": "6a84151e-3cd6-4547-b0c7-c809117ae2c7"
+        },
+        "nx-st-agentless-snmp-centreon-checkpoint-vpnstatus": {
+            "check_command": "nx-c-centreon-checkpoint-vpn-status",
+            "fields": [
+                {
+                    "datafield_id": 4001,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 3998,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 4000,
+                    "is_required": "n",
+                    "var_filter": null
+                }
+            ],
+            "imports": [
+                "nx-st-agentless-snmp-centreon"
+            ],
+            "object_name": "nx-st-agentless-snmp-centreon-checkpoint-vpnstatus",
+            "object_type": "template",
+            "uuid": "e82d6081-c744-49dd-a7c5-a1df790543f9"
+        },
+        "nx-st-agentless-snmp-centreon-checkpoint-vsx": {
+            "check_command": "nx-c-centreon-checkpoint-vsx",
+            "fields": [],
+            "imports": [
+                "nx-st-agentless-snmp-centreon",
+                "nx-st-active-centreon-plugin-retention"
+            ],
+            "object_name": "nx-st-agentless-snmp-centreon-checkpoint-vsx",
+            "object_type": "template",
+            "uuid": "4936ab37-5650-4168-b302-b5e90be780cb"
+        },
+        "nx-st-agentless-snmp-centreon-checkpoint-uptime": {
+            "check_command": "nx-c-centreon-checkpoint-uptime",
+            "fields": [
+                {
+                    "datafield_id": 4037,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 4034,
+                    "is_required": "n",
+                    "var_filter": null
+                }
+            ],
+            "imports": [
+                "nx-st-agentless-snmp-centreon"
+            ],
+            "object_name": "nx-st-agentless-snmp-centreon-checkpoint-uptime",
+            "object_type": "template",
+            "uuid": "52894bc6-85e5-47f5-ab62-04a9ed1632d9"
+        },
+        "nx-st-agentless-snmp-centreon-checkpoint-HAstate": {
+            "check_command": "nx-c-centreon-checkpoint-HAstate",
+            "fields": [
+                {
+                    "datafield_id": 3981,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 3992,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 3978,
+                    "is_required": "n",
+                    "var_filter": null
+                }
+            ],
+            "imports": [
+                "nx-st-agentless-snmp-centreon",
+                "nx-st-type-custom"
+            ],
+            "object_name": "nx-st-agentless-snmp-centreon-checkpoint-HAstate",
+            "object_type": "template",
+            "uuid": "a0c608cf-ed3b-444c-bc48-6ddc22f0dbcf"
+        }
+    },
+     "Datafield": {
+        "3969": {
+            "uuid": "3a166468-beb6-44f6-9368-8f7aa70d81c0",
+            "varname": "nx_centreon_checkpoint_connections_critical",
+            "caption": "[NX] Centreon Checkpoint Connections Critical",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Checkpoint Firewall"
+        },
+        "3965": {
+            "uuid": "ebc1aea0-874b-4253-b293-87fd63a48e89",
+            "varname": "nx_centreon_checkpoint_connections_units",
+            "caption": "[NX] Centreon Checkpoint Connection Units",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Checkpoint Firewall"
+        },
+        "3966": {
+            "uuid": "eabecf1a-8fce-4eaa-8667-1e7abd77797f",
+            "varname": "nx_centreon_checkpoint_connections_warning",
+            "caption": "[NX] Centreon Checkpoint Connections Warning",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Checkpoint Firewall"
+        },
+        "3954": {
+            "uuid": "70cbc3b6-ff89-4f56-b036-bb33b4fdb9b1",
+            "varname": "nx_centreon_checkpoint_cpu_critical_core",
+            "caption": "[NX] Centreon Checkpoint CPU Critical Core",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Checkpoint Firewall"
+        },
+        "3953": {
+            "uuid": "2ad89dd9-7ebe-4946-937a-78ba68586653",
+            "varname": "nx_centreon_checkpoint_cpu_warning_core",
+            "caption": "[NX] Centreon Checkpoint CPU Warning Core",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Checkpoint Firewall"
+        },
+        "3963": {
+            "uuid": "3bce7d76-072d-42b7-866b-198c02055650",
+            "varname": "nx_centreon_checkpoint_disk_critical_pct",
+            "caption": "[NX] Centreon Checkpoint Disk Critical",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Checkpoint Firewall"
+        },
+        "3959": {
+            "uuid": "f49dbfc4-386f-482a-bf5a-09dbfec3f79f",
+            "varname": "nx_centreon_checkpoint_disk_filter_name",
+            "caption": "[NX] Centreon Checkpoint Disk Filter Name",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Checkpoint Firewall"
+        },
+        "3962": {
+            "uuid": "3521e6e7-3907-4406-8e11-0c63ab185e84",
+            "varname": "nx_centreon_checkpoint_disk_warning_pct",
+            "caption": "[NX] Centreon Checkpoint Disk Warning",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Checkpoint Firewall"
+        },
+        "3972": {
+            "uuid": "3870a801-7cc0-410a-ae7e-791b7ea7f633",
+            "varname": "nx_centreon_checkpoint_hardware_component",
+            "caption": "[NX] Centreon Checkpoint Hardware Component",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Checkpoint Firewall"
+        },
+        "3975": {
+            "uuid": "60d59f53-34ea-4189-8cf2-00bf322e408d",
+            "varname": "nx_centreon_checkpoint_hardware_filter",
+            "caption": "[NX] Centreon Checkpoint Hardware Filter",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Checkpoint Firewall"
+        },
+        "3984": {
+            "uuid": "af3d9829-6aa3-41ab-b36d-bea38f3c16fc",
+            "varname": "nx_centreon_checkpoint_interfaces",
+            "caption": "[NX] Centreon Checkpoint Interfaces",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Checkpoint Firewall"
+        },
+        "3995": {
+            "uuid": "aad4397a-6657-49b7-8c4f-bf91c1cd78bb",
+            "varname": "nx_centreon_checkpoint_interfaces_filter_status",
+            "caption": "[NX] Centreon Checkpoint Interfaces Filter Status",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Checkpoint Firewall"
+        },
+        "3957": {
+            "uuid": "ea51d5c1-cfe7-4613-b302-333867d0b204",
+            "varname": "nx_centreon_checkpoint_memory_critical",
+            "caption": "[NX] Centreon Checkpoint Memory Critical",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Checkpoint Firewall"
+        },
+        "3956": {
+            "uuid": "58fc2311-7ed6-4f6e-be5d-0ecb980b19d5",
+            "varname": "nx_centreon_checkpoint_memory_warning",
+            "caption": "[NX] Centreon Checkpoint Memory Warning",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Checkpoint Firewall"
+        },
+        "4001": {
+            "uuid": "798e5786-4c2e-4eea-b5cd-61d4a55dc4c4",
+            "varname": "nx_centreon_checkpoint_vpn_critical_status",
+            "caption": "[NX] Centreon Checkpoint VPN Critical Status",
+            "description": "Define the conditions to match for the status to be CRITICAL. You can use the following variables: %{type}, %{status}, %{display}\r\nDefault : %{type} eq \"permanent\" and %{status} =~ /down/i",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Checkpoint Firewall"
+        },
+        "3998": {
+            "uuid": "46a6b9b1-fd74-4d40-9b29-c34318e3fb88",
+            "varname": "nx_centreon_checkpoint_vpn_filter_name",
+            "caption": "[NX] Centreon Checkpoint VPN Filter Name",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Checkpoint Firewall"
+        },
+        "4000": {
+            "uuid": "2aa58060-783d-487f-a24c-cc14ed44179c",
+            "varname": "nx_centreon_checkpoint_vpn_warning_status",
+            "caption": "[NX] Centreon Checkpoint VPN Warning Status",
+            "description": "Define the conditions to match for the status to be WARNING. You can use the following variables: %{type}, %{status}, %{display}\r\n",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Checkpoint Firewall"
+        },
+        "4037": {
+            "uuid": "efec0b5c-7b2a-4cf8-9705-bf9154c90915",
+            "varname": "nx_centreon_checkpoint_uptime_critical",
+            "caption": "[NX] Centreon Checkpoint Uptime Critical",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Checkpoint Firewall"
+        },
+        "4034": {
+            "uuid": "5a1750b2-11c2-49c2-8d01-baa1c17ae1f4",
+            "varname": "nx_centreon_checkpoint_uptime_warning",
+            "caption": "[NX] Centreon Checkpoint Uptime Warning",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Checkpoint Firewall"
+        },
+        "3981": {
+            "uuid": "b37a6b31-860b-4e6c-99d4-e471dbea54c2",
+            "varname": "nx_centreon_checkpoint_ha_critical_status",
+            "caption": "[NX] Centreon Checkpoint HA Critical Status",
+            "description": "Trigger critical on %{role} or %{hastate} values (default: '%{hastate} !~ /(UP|working)/').",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Checkpoint Firewall"
+        },
+        "3992": {
+            "uuid": "7c21a736-bbd6-4bd0-b563-c32fee5587a2",
+            "varname": "nx_centreon_checkpoint_ha_nostatus",
+            "caption": "[NX] Centreon Checkpoint HA No Status",
+            "description": "Status to return when HA not running or not installed (default: 'UNKNOWN').",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Checkpoint Firewall"
+        },
+        "3978": {
+            "uuid": "97729ce7-0bff-49bd-8778-31681f9e5186",
+            "varname": "nx_centreon_checkpoint_ha_warning_status",
+            "caption": "[NX] Centreon Checkpoint HA Warning Status",
+            "description": "Trigger warning on %{role} or %{hastate} values. Example: --warning-status '%{role} !~ /master/' will warn when failover occurs.",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Checkpoint Firewall"
+        }
+    },
+    "DatafieldCategory": {
+        "[NX] Centreon plugin Checkpoint Firewall": {
+            "category_name": "[NX] Centreon plugin Checkpoint Firewall",
+            "description": "Centreon plugin Checkpoint Firewall",
+            "originalId": "120"
+        }
+    }
+}
