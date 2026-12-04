@@ -11,7 +11,7 @@ SETUP_LIBRARY=${NEP_STAGE_DIR}/setup/library
 ##########################################
 function install_plugin() {
     dnf --enablerepo=centreon-*-stable* install -y  centreon-plugin-Network-Firewalls-Checkpoint-Snmp
-    exit 0
+    exit $?
 }
 
 if [[ $neteye_deployment == 'single_node' ]]; then

@@ -1,5 +1,5 @@
 {
-   "ServiceTemplate": {
+    "ServiceTemplate": {
         "nx-st-agentless-snmp-centreon-checkpoint-connections": {
             "check_command": "nx-c-centreon-checkpoint-connections",
             "fields": [
@@ -20,7 +20,7 @@
                 }
             ],
             "imports": [
-                "nx-st-agentless-snmp-centreon"
+                "nx-st-agentless-snmp-centreon-checkpoint"
             ],
             "object_name": "nx-st-agentless-snmp-centreon-checkpoint-connections",
             "object_type": "template",
@@ -41,7 +41,7 @@
                 }
             ],
             "imports": [
-                "nx-st-agentless-snmp-centreon"
+                "nx-st-agentless-snmp-centreon-checkpoint"
             ],
             "object_name": "nx-st-agentless-snmp-centreon-checkpoint-cpu",
             "object_type": "template",
@@ -67,7 +67,7 @@
                 }
             ],
             "imports": [
-                "nx-st-agentless-snmp-centreon"
+                "nx-st-agentless-snmp-centreon-checkpoint"
             ],
             "object_name": "nx-st-agentless-snmp-centreon-checkpoint-disk",
             "object_type": "template",
@@ -88,7 +88,7 @@
                 }
             ],
             "imports": [
-                "nx-st-agentless-snmp-centreon",
+                "nx-st-agentless-snmp-centreon-checkpoint",
                 "nx-st-type-custom"
             ],
             "object_name": "nx-st-agentless-snmp-centreon-checkpoint-hardware",
@@ -110,7 +110,7 @@
                 }
             ],
             "imports": [
-                "nx-st-agentless-snmp-centreon",
+                "nx-st-agentless-snmp-centreon-checkpoint",
                 "nx-st-active-centreon-plugin-retention"
             ],
             "object_name": "nx-st-agentless-snmp-centreon-checkpoint-interfaces",
@@ -132,7 +132,7 @@
                 }
             ],
             "imports": [
-                "nx-st-agentless-snmp-centreon"
+                "nx-st-agentless-snmp-centreon-checkpoint"
             ],
             "object_name": "nx-st-agentless-snmp-centreon-checkpoint-memory",
             "object_type": "template",
@@ -158,7 +158,7 @@
                 }
             ],
             "imports": [
-                "nx-st-agentless-snmp-centreon"
+                "nx-st-agentless-snmp-centreon-checkpoint"
             ],
             "object_name": "nx-st-agentless-snmp-centreon-checkpoint-vpnstatus",
             "object_type": "template",
@@ -168,7 +168,7 @@
             "check_command": "nx-c-centreon-checkpoint-vsx",
             "fields": [],
             "imports": [
-                "nx-st-agentless-snmp-centreon",
+                "nx-st-agentless-snmp-centreon-checkpoint",
                 "nx-st-active-centreon-plugin-retention"
             ],
             "object_name": "nx-st-agentless-snmp-centreon-checkpoint-vsx",
@@ -190,7 +190,7 @@
                 }
             ],
             "imports": [
-                "nx-st-agentless-snmp-centreon"
+                "nx-st-agentless-snmp-centreon-checkpoint"
             ],
             "object_name": "nx-st-agentless-snmp-centreon-checkpoint-uptime",
             "object_type": "template",
@@ -216,12 +216,21 @@
                 }
             ],
             "imports": [
-                "nx-st-agentless-snmp-centreon",
+                "nx-st-agentless-snmp-centreon-checkpoint",
                 "nx-st-type-custom"
             ],
             "object_name": "nx-st-agentless-snmp-centreon-checkpoint-HAstate",
             "object_type": "template",
             "uuid": "a0c608cf-ed3b-444c-bc48-6ddc22f0dbcf"
+        },
+        "nx-st-agentless-snmp-centreon-checkpoint": {
+            "fields": [],
+            "imports": [
+                "nx-st-agentless-snmp-centreon"
+            ],
+            "object_name": "nx-st-agentless-snmp-centreon-checkpoint",
+            "object_type": "template",
+            "uuid": "10c47b32-3bc1-4831-8e86-d3ed22570ac8"
         }
     },
      "Datafield": {

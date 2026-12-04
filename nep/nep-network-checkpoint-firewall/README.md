@@ -89,6 +89,7 @@ The Package contains the following Director Objects.
 | Director Command | nx-c-centreon-checkpoint-uptime | No | baskets/import/nep-network-checkpoint-firewall-02-command.json |
 | Director Command | nx-c-centreon-checkpoint-vpn-status | No | baskets/import/nep-network-checkpoint-firewall-02-command.json |
 | Director Command | nx-c-centreon-checkpoint-vsx | No | baskets/import/nep-network-checkpoint-firewall-02-command.json |
+| Director Service Template | nx-st-agentless-snmp-centreon-checkpoint | No | baskets/import/nep-network-checkpoint-firewall-04-service.json |
 | Director Service Template | nx-st-agentless-snmp-centreon-checkpoint-connections | No | baskets/import/nep-network-checkpoint-firewall-04-service.json |
 | Director Service Template | nx-st-agentless-snmp-centreon-checkpoint-cpu | No | baskets/import/nep-network-checkpoint-firewall-04-service.json |
 | Director Service Template | nx-st-agentless-snmp-centreon-checkpoint-disk | No | baskets/import/nep-network-checkpoint-firewall-04-service.json |
@@ -116,10 +117,11 @@ provided by `nep-network-base`.
 
 #### Service Templates
 
-All Service Templates import `nx-st-agentless-snmp-centreon`, provided by
-`nep-centreon-plugins-base`. The templates `interfaces` and `vsx` also import
-`nx-st-active-centreon-plugin-retention`, which enables the plugin retention
-(cache) needed by those modes.
+The base Service Template `nx-st-agentless-snmp-centreon-checkpoint` imports
+`nx-st-agentless-snmp-centreon`, provided by `nep-centreon-plugins-base`. All
+the check Service Templates import the base template. The templates
+`interfaces` and `vsx` also import `nx-st-active-centreon-plugin-retention`,
+which enables the plugin retention (cache) needed by those modes.
 
 | Service Template | Command | Used by a Service Set |
 | --- | --- | --- |
