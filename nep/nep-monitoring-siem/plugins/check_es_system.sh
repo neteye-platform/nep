@@ -77,6 +77,9 @@ parsers=(jq jshon)
 ################################################################################
 #Functions
 help() {
+  local parser_list
+  printf -v parser_list '%s,' "${parsers[@]}"
+  parser_list=${parser_list%,}
   echo -e "$0 $version (c) 2016-$(date +%Y) Claudio Kuenzler and contributors (open source rulez!)
 
 Usage: ./check_es_system.sh -H ESNode [-P port] [-S] [-u user -p pass|-E cert -K key] -t checktype [-o unit] [-w int] [-c int] [-m int] [-e string] [-X parser]
@@ -107,10 +110,7 @@ Threshold format for 'disk', 'mem','cpu' and 'maxshards': int (for percent), def
 Threshold format for 'tps': int,int,int (active, queued, rejected), no defaults
 Threshold format for all other check types': int, no defaults
 
-Requirements: curl, expr and one of $(
-    IFS=,
-    echo "${parsers[*]}"
-  )"
+Requirements: curl, expr and one of ${parser_list}"
   exit $STATE_UNKNOWN
 }
 
@@ -193,7 +193,7 @@ json_parse() {
     exit
   }
 
-  local OPTIND opt r q c a x
+  local OPTIND opt r q c a x filter
   while getopts ":rqcax:" opt; do
     case "${opt}" in
     r) raw=1 ;;
@@ -218,10 +218,11 @@ json_parse() {
     for arg in "${args[@]}"; do
       cmd+=(.$arg)
     done
-    jq ${raw:+-r} $(
-      IFS=
-      echo ${across:+.[]}"${cmd[*]}"
-    )
+    printf -v filter '%s' "${cmd[@]}"
+    if [[ -n ${across:-} ]]; then
+      filter=".[]${filter}"
+    fi
+    jq "${raw:+-r}" "$filter"
     ;;
   esac
 }
@@ -295,7 +296,8 @@ if [ -z "$parser" ]; then
     fi
   done
   if [ -z "$parser" ]; then
-    parser_list=$(IFS=,; printf '%s' "${parsers[*]}")
+    printf -v parser_list '%s,' "${parsers[@]}"
+    parser_list=${parser_list%,}
     printf 'UNKNOWN: No JSON parser found. Either one of the following is required: %s\n' "$parser_list"
     exit "$STATE_UNKNOWN"
   fi
