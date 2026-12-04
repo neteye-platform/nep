@@ -15,15 +15,11 @@ import logging
 import json
 from datetime import datetime, timedelta
 
-# Disable warning for Self Signed Certs
-import urllib3
-
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
-
 headers = {"Content-Type": "application/json"}
 cert_path = "/neteye/local/elasticsearch/conf/monitoring-certs/certs/"
 cert_file = "NetEyeElasticCheck.crt.pem"
 key_file = "private/NetEyeElasticCheck.key.pem"
+system_ca_bundle = "/etc/pki/tls/certs/ca-bundle.crt"
 
 OK_CODE = 0
 WARNING_CODE = 1
@@ -39,12 +35,17 @@ def CalculateEPS(events: int, interval: str):
         eps = 0
     else:
         # Convert interval to secs
-        if interval[-1] == "m":
+        if interval[-1] == "s":
+            seconds = int(interval[:-1])
+        elif interval[-1] == "m":
             seconds = int(interval[:-1]) * 60
         elif interval[-1] == "h":
             seconds = int(interval[:-1]) * 3600
         elif interval[-1] == "d":
             seconds = int(interval[:-1]) * 86400
+        else:
+            logging.warning("Unsupported interval unit: " + str(interval))
+            return 0
 
         eps = round(events / seconds, 1)
     return eps
@@ -159,7 +160,7 @@ if args.CheckType == "status":
         URL + "_slm/status",
         headers=headers,
         cert=(cert_path + cert_file, cert_path + key_file),
-        verify=False,
+        verify=system_ca_bundle,
     )
     if r.status_code == 200:
         logging.debug(r.content)
@@ -192,7 +193,7 @@ if args.CheckType == "policy":
         URL + "_slm/policy",
         headers=headers,
         cert=(cert_path + cert_file, cert_path + key_file),
-        verify=False,
+        verify=system_ca_bundle,
     )
     if r.status_code == 200:
         logging.debug(r.content)
