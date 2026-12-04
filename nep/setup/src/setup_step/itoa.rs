@@ -69,9 +69,13 @@ fn add_itoa_dashboard(mut dash_model: serde_json::Value) -> Result<()> {
     dashboard.insert("message".into(), json!("Dashboard created"));
     dashboard.insert("overwrite".into(), json!(true));
 
+    // Grafana listens on plain HTTP on the internal cluster network only.
+    let scheme = "http";
+    let url = format!("{scheme}://grafana.neteyelocal:3000/api/dashboards/db");
+
     let client = reqwest::blocking::Client::new();
     let body = client
-        .post("http://grafana.neteyelocal:3000/api/dashboards/db")
+        .post(url)
         .json(&dashboard)
         .header("X-WEBAUTH-USER", "root")
         .send()?;

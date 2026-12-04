@@ -14,6 +14,7 @@ import configparser
 import logging
 import os
 import pprint
+import sys
 
 import toml
 
@@ -275,16 +276,15 @@ def parse_arguments():
 def set_log_level(log_level_count):
     # Setting log level for this script. Default is WARNING or above.
     # If by command line one or more verbose are specified, log level is updated accordingly
-    log_level = logging.WARNING
-    if log_level_count == 0:
-        log_level = logging.WARNING
-    if log_level_count == 1:
-        log_level = logging.INFO
     if log_level_count > 1:
         log_level = logging.DEBUG
-        logging.basicConfig(
-            level=log_level, format="[%(asctime)s][%(levelname)-8s] %(message)s"
-        )
+    elif log_level_count == 1:
+        log_level = logging.INFO
+    else:
+        log_level = logging.WARNING
+    logging.basicConfig(
+        level=log_level, format="[%(asctime)s][%(levelname)-8s] %(message)s"
+    )
 
 
 def convert_to_toml(nep_path, backup_suffix, recursive, dry_run=True):
@@ -301,7 +301,7 @@ def convert_to_toml(nep_path, backup_suffix, recursive, dry_run=True):
     file_list = get_prerequisite_files_list(nep_path, recursive)
     if len(file_list) == 0:
         logging.error("No prerequisite files found in " + nep_path + ". Quitting.")
-        exit(1)
+        sys.exit(1)
 
     logging.debug("Prerequisite files found:")
     for file in file_list:
