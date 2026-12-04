@@ -438,8 +438,6 @@ if EXIT_CODE == CRITICAL_CODE:
     )
 
 ## Common message
-# if tenant:
-#    message += "Tenant: " + tenant + "<br>"
 message += "Agent Type: " + agent + "<br>"
 message += "Ingest Time: " + time_field + "<br>"
 message += "Bucket Size: " + str(SIZE) + "<br>"
