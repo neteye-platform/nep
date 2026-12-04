@@ -77,6 +77,9 @@ parsers=(jq jshon)
 ################################################################################
 #Functions
 help() {
+  local parser_list
+  printf -v parser_list '%s,' "${parsers[@]}"
+  parser_list=${parser_list%,}
   echo -e "$0 $version (c) 2016-$(date +%Y) Claudio Kuenzler and contributors (open source rulez!)
 
 Usage: ./check_es_system.sh -H ESNode [-P port] [-S] [-u user -p pass|-E cert -K key] -t checktype [-o unit] [-w int] [-c int] [-m int] [-e string] [-X parser]
@@ -107,10 +110,7 @@ Threshold format for 'disk', 'mem','cpu' and 'maxshards': int (for percent), def
 Threshold format for 'tps': int,int,int (active, queued, rejected), no defaults
 Threshold format for all other check types': int, no defaults
 
-Requirements: curl, expr and one of $(
-    IFS=,
-    echo "${parsers[*]}"
-  )"
+Requirements: curl, expr and one of ${parser_list}"
   exit $STATE_UNKNOWN
 }
 
@@ -175,14 +175,11 @@ unitcalc() {
 }
 
 thresholdlogic() {
-  if [ -n $warning ] && [ -z $critical ]; then
-    echo "UNKNOWN - Define both warning and critical thresholds"
-    exit $STATE_UNKNOWN
-  fi
-  if [ -n $critical ] && [ -z $warning ]; then
-    echo "UNKNOWN - Define both warning and critical thresholds"
-    exit $STATE_UNKNOWN
-  fi
+if { [ -n "$warning" ] && [ -z "$critical" ]; } ||
+   { [ -n "$critical" ] && [ -z "$warning" ]; }; then
+  echo "UNKNOWN - Define both warning and critical thresholds"
+  exit "$STATE_UNKNOWN"
+fi
 }
 
 default_percentage_thresholds() {
@@ -196,7 +193,8 @@ json_parse() {
     exit
   }
 
-  local OPTIND opt r q c a x
+  local OPTIND opt r q c a x filter raw= quiet= continue= across= arg
+  local -a args=() cmd=() jq_options=()
   while getopts ":rqcax:" opt; do
     case "${opt}" in
     r) raw=1 ;;
@@ -221,10 +219,14 @@ json_parse() {
     for arg in "${args[@]}"; do
       cmd+=(.$arg)
     done
-    jq ${raw:+-r} $(
-      IFS=
-      echo ${across:+.[]}"${cmd[*]}"
-    )
+    printf -v filter '%s' "${cmd[@]}"
+    if [[ -n ${across:-} ]]; then
+      filter=".[]${filter}"
+    fi
+    if [[ -n ${raw:-} ]]; then
+      jq_options=(-r)
+    fi
+    jq "${jq_options[@]}" "$filter"
     ;;
   esac
 }
@@ -283,27 +285,29 @@ if [[ -n ${local} ]] && (! [[ ${checktype} =~ ^(cpu|mem|disk|jthreads)$ ]]); the
 fi
 ################################################################################
 # Check requirements
-for cmd in curl expr ${parser}; do
-  if ! $(which ${cmd} >/dev/null 2>&1); then
-    echo "UNKNOWN: ${cmd} does not exist, please check if command exists and PATH is correct"
-    exit ${STATE_UNKNOWN}
+for cmd in curl expr; do
+  if ! command -v "$cmd" >/dev/null 2>&1; then
+    echo "UNKNOWN: $cmd does not exist, please check if command exists and PATH is correct"
+    exit "$STATE_UNKNOWN"
   fi
 done
 # Find parser
-if [ -z ${parser} ]; then
-  for cmd in ${parsers[@]}; do
-    if $(which ${cmd} >/dev/null 2>&1); then
-      parser=${cmd}
+if [ -z "$parser" ]; then
+  for cmd in "${parsers[@]}"; do
+    if command -v "$cmd" >/dev/null 2>&1; then
+      parser=$cmd
       break
     fi
   done
-  if [ -z "${parser}" ]; then
-    echo "UNKNOWN: No JSON parser found. Either one of the following is required: $(
-      IFS=,
-      echo "${parsers[*]}"
-    )"
-    exit ${STATE_UNKNOWN}
+  if [ -z "$parser" ]; then
+    printf -v parser_list '%s,' "${parsers[@]}"
+    parser_list=${parser_list%,}
+    printf 'UNKNOWN: No JSON parser found. Either one of the following is required: %s\n' "$parser_list"
+    exit "$STATE_UNKNOWN"
   fi
+elif ! command -v "$parser" >/dev/null 2>&1; then
+  echo "UNKNOWN: $parser does not exist, please check if command exists and PATH is correct"
+  exit "$STATE_UNKNOWN"
 fi
 
 ################################################################################
@@ -494,6 +498,11 @@ cpu) # Check memory usage
     value=$(echo $esstatus | json_parse -x 'nodes|' -x '[]' -x process -x cpu -x percent)
   else
     value=$(echo $esstatus | json_parse -x nodes -x process -x cpu -x percent)
+  fi
+
+  if [[ ! ${value:-} =~ ^[0-9]+$ ]]; then
+    echo "ES SYSTEM UNKNOWN - Unable to retrieve numeric CPU usage from Elasticsearch"
+    exit "$STATE_UNKNOWN"
   fi
 
   if [ -n "${warning}" ] || [ -n "${critical}" ]; then
@@ -963,7 +972,7 @@ maxshards) # Check Max Shards Setting
     nodeShard_Map[$nodeName]=$nodeShards
   done
 
-  if [[ ${#nodeShard_Map[@]} < 1 ]]; then
+  if [[ ${#nodeShard_Map[@]} -eq 0 ]]; then
     echo "UNKNOWN - Shouldnt retrive total shard per node count"
     exit $STATE_UNKNOWN
   fi
@@ -983,7 +992,7 @@ maxshards) # Check Max Shards Setting
 
   metrics=""
 
-  for name in ${!nodeShard_Map[@]}; do
+  for name in "${!nodeShard_Map[@]}"; do
     if [[ ${nodeShard_Map[$name]} -ge $criticalsize ]]; then
       #echo "CRITICAL "
       criticalNodes[$name]=${nodeShard_Map[$name]}
@@ -1004,7 +1013,7 @@ maxshards) # Check Max Shards Setting
 
     echo "ES SYSTEM CRITICAL - Cluster's number of shard exceeded the critical threshold of $criticalsize in a one or more nodes.<br>"
 
-    for key in ${!criticalNodes[@]}; do
+    for key in "${!criticalNodes[@]}"; do
       echo $key ":" ${criticalNodes[$key]}
     done
     echo " |"$metrics
@@ -1016,7 +1025,7 @@ maxshards) # Check Max Shards Setting
   then
     echo "ES SYSTEM WARNING - Cluster's number of shard exceeded the warnign threshold of $warningsize in a one or more nodes.<br>"
 
-    for key in ${!warnignNodes[@]}; do
+    for key in "${!warnignNodes[@]}"; do
       echo $key ":" ${warnignNodes[$key]}
     done
     echo " |"$metrics
@@ -1027,7 +1036,7 @@ maxshards) # Check Max Shards Setting
     [[ ${#okNodes[@]} -gt 0 ]]
     echo "ES SYSTEM OK - Cluster's number of shard is ok in all nodes.<br>"
 
-    for key in ${!okNodes[@]}; do
+    for key in "${!okNodes[@]}"; do
       echo $key ":" ${okNodes[$key]}
     done
     echo " |"$metrics
