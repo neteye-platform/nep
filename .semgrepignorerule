@@ -1,5 +1,3 @@
-python.lang.security.audit.formatted-sql-query.formatted-sql-query
 python.lang.security.audit.insecure-transport.requests.request-with-http.request-with-http
 python.lang.security.audit.insecure-transport.requests.request-with-http.request-with-http
 python.requests.security.disabled-cert-validation.disabled-cert-validation
-python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query
