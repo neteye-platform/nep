@@ -1,0 +1,31 @@
+{
+    "ServiceSet": {
+        "nx-ss-office365-tenant": {
+            "assign_filter": "host.vars.nx_enable_nep_ss=true&!\"nx-ss-office365-tenant\"=host.vars.nx_nep_ss_to_exclude&\"nx-ht-office365-tenant\"=host.templates",
+            "description": "Office 365 management ss permits monitoring tenant status and subscriptions",
+            "object_name": "nx-ss-office365-tenant",
+            "object_type": "template",
+            "services": [
+                {
+                    "fields": [],
+                    "imports": [
+                        "nx-st-agentless-centreon-office365-tenant-status"
+                    ],
+                    "object_name": "Office365 Tenant Status",
+                    "object_type": "object",
+                    "uuid": "8412243a-f491-44c0-ad06-c35568fa62c9"
+                },
+                {
+                    "fields": [],
+                    "imports": [
+                        "nx-st-agentless-centreon-office365-tenant-subscriptions"
+                    ],
+                    "object_name": "Office365 Tenant Subscriptions",
+                    "object_type": "object",
+                    "uuid": "a5be412a-562d-472c-872a-7363e85fdb19"
+                }
+            ],
+            "uuid": "04fdf5b7-3d67-4ffa-99b5-9b4f3b6ea1c4"
+        }
+    }
+}

@@ -1,0 +1,125 @@
+{
+    "Command": {
+        "nx-c-centreon-office365-service-status": {
+            "arguments": {
+                "--critical-status": {
+                    "description": "Define the conditions to match for the status to be CRITICAL (default: '%{status} !~ /serviceOperational|serviceRestored/i'). You can use the following variables: %{service_name}, %{status}, %{classification}",
+                    "value": "$nx_centreon_office365_status_CriticalStatus$",
+                    "order": "7"
+                },
+                "--exclude-classification": {
+                    "description": "Exclude by classification (can be a regexp).",
+                    "required": false,
+                    "skip_key": true,
+                    "value": "$nx_centreon_office365_status_ExcludeClassification$",
+                    "order": "4"
+                },
+                "--exclude-resolved": {
+                    "description": "Exclude resolved issues from report (default: 1). Set to 0 to include resolved issues.",
+                    "required": false,
+                    "skip_key": false,
+                    "value": "$nx_centreon_office365_status_ExcludeResolved$",
+                    "order": "5"
+                },
+                "--exclude-service-name": {
+                    "description": "Exclude by service name (can be a regexp).",
+                    "required": false,
+                    "skip_key": true,
+                    "value": "$nx_centreon_office365_status_ExcludeServiceName$",
+                    "order": "2"
+                },
+                "--include-classification": {
+                    "description": "Filter by classification (can be a regexp).",
+                    "required": false,
+                    "skip_key": true,
+                    "value": "$nx_centreon_office365_status_IncludeClassification$",
+                    "order": "3"
+                },
+                "--include-service-name": {
+                    "description": "Filter by service name (can be a regexp).",
+                    "required": false,
+                    "skip_key": true,
+                    "value": "$nx_centreon_office365_status_IncludeServiceName$",
+                    "order": "1"
+                },
+                "--mode": "service-status",
+                "--warning-status": {
+                    "description": "Define the conditions to match for the status to be WARNING. You can use the following variables: %{service_name}, %{status}, %{classification}",
+                    "value": "$nx_centreon_office365_status_WarningStatus$",
+                    "order": "6"
+                }
+            },
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-plugin-office365"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-centreon-office365-service-status",
+            "object_type": "object",
+            "uuid": "8d1afb6b-f66b-43e1-9202-ec0d3eeaaed2"
+        },
+        "nx-c-centreon-office365-subscriptions": {
+            "arguments": {
+                "--critical-status": {
+                    "description": "Define the conditions to match for the status to be CRITICAL. You can use the following variables: %{capabilityStatus}, %{skuPartNumber}",
+                    "required": false,
+                    "value": "$nx_centreon_office365_subscriptions_CriticalStatus$"
+                },
+                "--filter-sku-part-number": {
+                    "description": "Filter subscriptions by SKU part number (can be a regexp).",
+                    "value": "$nx_centreon_office365_subscriptions_filter_sku$"
+                },
+                "--mode": "subscriptions",
+                "--warning-status": {
+                    "description": "Define the conditions to match for the status to be WARNING (default: '%{status} =~ /warning/i'). You can use the following variables: %{capabilityStatus}, %{skuPartNumber}",
+                    "required": false,
+                    "value": "$nx_centreon_office365_subscriptions_WarningStatus$"
+                }
+            },
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-plugin-office365"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-centreon-office365-subscriptions",
+            "object_type": "object",
+            "uuid": "82200497-d175-43a0-b898-5124416eaf9f"
+        }
+    },
+    "CommandTemplate": {
+        "nx-ct-centreon-plugin-office365": {
+            "arguments": {
+                "--client-id": {
+                    "description": "Set Office 365 client ID",
+                    "required": true,
+                    "value": "$nx_centreon_office365_clientID$",
+                    "order": "2"
+                },
+                "--client-secret": {
+                    "description": "Set Office 365 client secret",
+                    "required": true,
+                    "value": "$nx_centreon_office365_clientSecret$",
+                    "order": "3"
+                },
+                "--tenant": {
+                    "description": "Set Office 365 tenant ID",
+                    "required": true,
+                    "value": "$nx_centreon_office365_tenantID$",
+                    "order": "1"
+                },
+                "--verbose": {
+                    "description": "Display extended status information (long output)."
+                }
+            },
+            "command": "/usr/lib/centreon/plugins/centreon_office365_management_api.pl",
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-plugin-base"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-ct-centreon-plugin-office365",
+            "object_type": "template",
+            "uuid": "a16ed0d4-dcf2-4231-a680-19bac14223ec"
+        }
+    }
+}
