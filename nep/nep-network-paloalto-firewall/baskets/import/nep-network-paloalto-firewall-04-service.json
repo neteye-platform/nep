@@ -103,7 +103,7 @@
                 }
             ],
             "imports": [
-                "nx-st-agentless-snmp-centreon"
+                "nx-st-agentless-snmp-centreon-paloalto"
             ],
             "object_name": "nx-st-agentless-snmp-centreon-paloalto-cluster-status",
             "object_type": "template",
@@ -144,7 +144,7 @@
                 }
             ],
             "imports": [
-                "nx-st-agentless-snmp-centreon"
+                "nx-st-agentless-snmp-centreon-paloalto"
             ],
             "object_name": "nx-st-agentless-snmp-centreon-paloalto-signatures",
             "object_type": "template",
@@ -175,7 +175,7 @@
                 }
             ],
             "imports": [
-                "nx-st-agentless-snmp-centreon"
+                "nx-st-agentless-snmp-centreon-paloalto"
             ],
             "object_name": "nx-st-agentless-snmp-centreon-paloalto-cpu",
             "object_type": "template",
@@ -196,7 +196,7 @@
                 }
             ],
             "imports": [
-                "nx-st-agentless-snmp-centreon"
+                "nx-st-agentless-snmp-centreon-paloalto"
             ],
             "object_name": "nx-st-agentless-snmp-centreon-paloalto-gp-usage",
             "object_type": "template",
@@ -217,7 +217,7 @@
                 }
             ],
             "imports": [
-                "nx-st-agentless-snmp-centreon"
+                "nx-st-agentless-snmp-centreon-paloalto"
             ],
             "object_name": "nx-st-agentless-snmp-centreon-paloalto-hardware",
             "object_type": "template",
@@ -253,7 +253,7 @@
                 }
             ],
             "imports": [
-                "nx-st-agentless-snmp-centreon"
+                "nx-st-agentless-snmp-centreon-paloalto"
             ],
             "object_name": "nx-st-agentless-snmp-centreon-paloalto-interfaces",
             "object_type": "template",
@@ -277,7 +277,7 @@
                 }
             ],
             "imports": [
-                "nx-st-agentless-snmp-centreon",
+                "nx-st-agentless-snmp-centreon-paloalto",
                 "nx-st-active-centreon-plugin-retention"
             ],
             "object_name": "nx-st-agentless-snmp-centreon-paloalto-memory",
@@ -299,11 +299,20 @@
                 }
             ],
             "imports": [
-                "nx-st-agentless-snmp-centreon"
+                "nx-st-agentless-snmp-centreon-paloalto"
             ],
             "object_name": "nx-st-agentless-snmp-centreon-paloalto-sessions",
             "object_type": "template",
             "uuid": "6c5c4bf2-680b-4d9d-8308-c9e56f88cb6d"
+        },
+        "nx-st-agentless-snmp-centreon-paloalto": {
+            "fields": [],
+            "imports": [
+                "nx-st-agentless-snmp-centreon"
+            ],
+            "object_name": "nx-st-agentless-snmp-centreon-paloalto",
+            "object_type": "template",
+            "uuid": "10622988-e913-4c8a-a1a6-7e8b73b8fb87"
         }
     },
 
