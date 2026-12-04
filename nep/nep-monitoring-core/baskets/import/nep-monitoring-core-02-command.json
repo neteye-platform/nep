@@ -13,6 +13,31 @@
             "object_name": "nx-ct-linux-timesync-status",
             "object_type": "template",
             "uuid": "9ff16800-22d2-4b2e-b6a6-6e40a495e8f4"
+        },
+        "nx-ct-var-saturation": {
+            "arguments": {
+                "(no key 1)": {
+                    "description": "sudo: fail instead of asking for a password",
+                    "order": "-2",
+                    "skip_key": true,
+                    "value": "-n"
+                },
+                "--critical": {
+                    "order": "5",
+                    "value": "$nx_var_saturation_critical$"
+                },
+                "--warning": {
+                    "order": "4",
+                    "value": "$nx_var_saturation_warning$"
+                }
+            },
+            "command": "/usr/bin/sudo",
+            "fields": [],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-ct-var-saturation",
+            "object_type": "template",
+            "timeout": "60",
+            "uuid": "8f50374c-449f-4494-a8d3-ca9399d35f29"
         }
     },
     "Command": {
@@ -492,6 +517,77 @@
             "object_name": "nx-c-linux-timesync-status-sources",
             "object_type": "object",
             "uuid": "782b0efc-f6ff-4602-a8f7-e7e7ed358df2"
+        },
+        "nx-c-check-var-abrt": {
+            "arguments": {
+                "(no key 2)": {
+                    "description": "Run as root, allowed by /etc/sudoers.d/nep-monitoring-core-var-saturation",
+                    "order": "-1",
+                    "skip_key": true,
+                    "value": "/neteye/shared/monitoring/plugins/check_var_abrt.py"
+                },
+                "--mode": {
+                    "description": "count | size",
+                    "order": "1",
+                    "required": true,
+                    "value": "$nx_var_saturation_mode$"
+                }
+            },
+            "fields": [],
+            "imports": [
+                "nx-ct-var-saturation"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-check-var-abrt",
+            "object_type": "object",
+            "uuid": "fde9dc04-da41-4f88-aab6-05233678de5a"
+        },
+        "nx-c-check-var-mail": {
+            "arguments": {
+                "(no key 2)": {
+                    "description": "Run as root, allowed by /etc/sudoers.d/nep-monitoring-core-var-saturation",
+                    "order": "-1",
+                    "skip_key": true,
+                    "value": "/neteye/shared/monitoring/plugins/check_var_mail.py"
+                },
+                "--mode": {
+                    "description": "postfix-queue | mailbox",
+                    "order": "1",
+                    "required": true,
+                    "value": "$nx_var_saturation_mode$"
+                },
+                "--user": {
+                    "description": "Mailbox owner, mode mailbox (script default: nobody)",
+                    "order": "2",
+                    "value": "$nx_var_saturation_user$"
+                }
+            },
+            "fields": [],
+            "imports": [
+                "nx-ct-var-saturation"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-check-var-mail",
+            "object_type": "object",
+            "uuid": "3bfade18-7820-4bec-aa4f-b40011ce45f4"
+        },
+        "nx-c-check-var-cron": {
+            "arguments": {
+                "(no key 2)": {
+                    "description": "Run as root, allowed by /etc/sudoers.d/nep-monitoring-core-var-saturation",
+                    "order": "-1",
+                    "skip_key": true,
+                    "value": "/neteye/shared/monitoring/plugins/check_var_cron.py"
+                }
+            },
+            "fields": [],
+            "imports": [
+                "nx-ct-var-saturation"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-check-var-cron",
+            "object_type": "object",
+            "uuid": "8a57fa4b-eb26-4684-9111-027dabcd83e9"
         }
     },
     "Datafield": {

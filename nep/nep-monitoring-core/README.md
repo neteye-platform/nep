@@ -141,6 +141,11 @@ at the next NEP Package update_:
 | `nx-st-agentless-byssh-unit-state-no-enable`   | No (By SSH)  | Checks SystemD-based unit status on a Linux computer through a SSH channel                  |
 | `nx-st-agentless-director-health-check`        | No           | Check Director health status (configuration, deployments, import sources, sync rules, jobs) |
 | `nx-st-agentless-mirror-repo-sync`             | No           | Check that RPM mirror is in sync with official NetEye repository                            |
+| `nx-st-agent-linux-var-abrt-count`             | Yes (sudo)   | Counts the ABRT crash reports in `/var/spool/abrt`                                          |
+| `nx-st-agent-linux-var-abrt-size`              | Yes (sudo)   | Measures the disk space used by the ABRT crash reports                                      |
+| `nx-st-agent-linux-var-postfix-queue`          | Yes (sudo)   | Counts the undelivered messages in the Postfix queue                                        |
+| `nx-st-agent-linux-var-mailbox`                | Yes (sudo)   | Counts the messages in a local mailbox (`nx_var_saturation_user`, default `nobody`)         |
+| `nx-st-agent-linux-var-cron-jobs`              | Yes (sudo)   | Finds the cron jobs and run-parts scripts whose output is mailed by cron                    |
 
 #### Services Sets
 
@@ -164,6 +169,7 @@ at the next NEP Package update_:
 | `nx-ss-neteye-sms-state`                          | Monitoring Services for SMS notification                              |
 | `nx-ss-neteye-core-cluster-state-director-health` | Monitor Director health on a Clustered NetEye Deployment              |
 | `nx-ss-neteye-core-state-director-health`         | Monitor Director health on a NetEye Endpoint                          |
+| `nx-ss-neteye-endpoint-var-saturation`            | Monitor what can fill `/var` on a NetEye Endpoint (see below)         |
 
 #### Automations
 
@@ -211,6 +217,30 @@ at the next NEP Package update_:
 * `nx-c-check-sms-queue`
 * `nx-c-check-icinga-duplicated-ips`
 * `nx-c-check-mirror-repo-sync`
+* `nx-c-check-var-abrt`
+* `nx-c-check-var-mail`
+* `nx-c-check-var-cron`
+
+#### /var saturation checks
+
+Service Set `nx-ss-neteye-endpoint-var-saturation` is assigned to the same
+NetEye Endpoints as `nx-ss-neteye-endpoint-basic-performance` and checks, every
+15 minutes, what can fill `/var` on a NetEye node: ABRT crash reports, the
+Postfix queue, the local mailbox of `nobody` and the cron jobs whose output is
+mailed by cron.
+
+These files are readable by root only, so Icinga runs the plugins
+(`check_var_abrt.py`, `check_var_mail.py`, `check_var_cron.py`) as root through
+`sudo`. The rule is written on every node, except Elastic-only nodes, to
+`/etc/sudoers.d/nep-monitoring-core-var-saturation` by the setup script
+`create_var_saturation_sudoers.sh`, at every install and update of this NEP. The
+rule cannot restrict the arguments, so the plugins have no option naming a file
+or a directory: they accept only the mode, the thresholds and the mailbox user
+(a user name; the mailbox is never read through a symlink).
+
+The thresholds can be changed per service with the fields
+`nx_var_saturation_warning` and `nx_var_saturation_critical`; when empty, the
+defaults of the plugin apply. Every plugin prints its manual with `--help`.
 
 #### Notification
 

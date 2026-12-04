@@ -4546,6 +4546,91 @@
                 }
             ],
             "uuid": "db472bf9-92c7-4ed1-a25e-b0c2cb052432"
+        },
+        "nx-ss-neteye-endpoint-var-saturation": {
+            "assign_filter": "host.vars.nx_enable_nep_ss=true&!\"nx-ss-neteye-endpoint-var-saturation\"=host.vars.nx_nep_ss_to_exclude&((host.vars.nx_neteye_cluster=false&\"nx-ht-neteye-mainsystem\"=host.templates)|(host.vars.nx_neteye_cluster=false&\"nx-ht-neteye-subsystem\"=host.templates)|\"nx-ht-neteye-mainsystem-cluster-node\"=host.templates|\"nx-ht-neteye-subsystem-cluster-node\"=host.templates|\"nx-ht-neteye-satellite\"=host.templates|\"nx-ht-neteye-voting-node\"=host.templates)",
+            "description": "Checks that prevent /var from filling up on NetEye servers: ABRT reports, Postfix queue, local mailboxes, cron jobs whose output is mailed.",
+            "object_name": "nx-ss-neteye-endpoint-var-saturation",
+            "object_type": "template",
+            "services": [
+                {
+                    "check_interval": "900",
+                    "fields": [],
+                    "imports": [
+                        "nx-st-agent-linux-var-abrt-count",
+                        "nx-st-type-custom"
+                    ],
+                    "object_name": "Var ABRT reports count",
+                    "object_type": "object",
+                    "retry_interval": "300",
+                    "uuid": "e521163e-d05d-40d7-8f83-ef375f294701",
+                    "vars": {
+                        "nx_is_infrastructural": "y"
+                    }
+                },
+                {
+                    "check_interval": "900",
+                    "fields": [],
+                    "imports": [
+                        "nx-st-agent-linux-var-abrt-size",
+                        "nx-st-type-custom"
+                    ],
+                    "object_name": "Var ABRT reports size",
+                    "object_type": "object",
+                    "retry_interval": "300",
+                    "uuid": "917da8f3-6ef5-4a1a-be98-be03a39c87c8",
+                    "vars": {
+                        "nx_is_infrastructural": "y"
+                    }
+                },
+                {
+                    "check_interval": "900",
+                    "fields": [],
+                    "imports": [
+                        "nx-st-agent-linux-var-postfix-queue",
+                        "nx-st-type-custom"
+                    ],
+                    "object_name": "Var Postfix queue",
+                    "object_type": "object",
+                    "retry_interval": "300",
+                    "uuid": "f25641c1-5d31-4ca8-9df0-1354608d6722",
+                    "vars": {
+                        "nx_is_infrastructural": "y"
+                    }
+                },
+                {
+                    "check_interval": "900",
+                    "fields": [],
+                    "imports": [
+                        "nx-st-agent-linux-var-mailbox",
+                        "nx-st-type-custom"
+                    ],
+                    "object_name": "Var Mailbox nobody",
+                    "object_type": "object",
+                    "retry_interval": "300",
+                    "uuid": "938020e1-afac-45c5-b04b-fdbee6ba5102",
+                    "vars": {
+                        "nx_is_infrastructural": "y",
+                        "nx_var_saturation_user": "nobody"
+                    }
+                },
+                {
+                    "check_interval": "900",
+                    "fields": [],
+                    "imports": [
+                        "nx-st-agent-linux-var-cron-jobs",
+                        "nx-st-type-custom"
+                    ],
+                    "object_name": "Var Cron jobs output",
+                    "object_type": "object",
+                    "retry_interval": "300",
+                    "uuid": "cccb223d-0bb0-415e-be24-a74f7e19bbdb",
+                    "vars": {
+                        "nx_is_infrastructural": "y"
+                    }
+                }
+            ],
+            "uuid": "e5ac4672-db26-43a5-96c4-4a9271cb7b0c"
         }
     }
 }
