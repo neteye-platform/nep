@@ -91,8 +91,231 @@
             },
             "volatile": null,
             "zone": null
+        },
+
+        "nx-st-agentless-snmp-centreon-paloalto-cluster-status": {
+            "check_command": "nx-c-centreon-paloalto-cluster-status",
+            "fields": [
+                {
+                    "datafield_id": 3226,
+                    "is_required": "n",
+                    "var_filter": null
+                }
+            ],
+            "imports": [
+                "nx-st-agentless-snmp-centreon-paloalto"
+            ],
+            "object_name": "nx-st-agentless-snmp-centreon-paloalto-cluster-status",
+            "object_type": "template",
+            "uuid": "955718d0-0777-463d-8217-86bb947581c7"
+        },
+        "nx-st-agentless-snmp-centreon-paloalto-signatures": {
+            "check_command": "nx-c-centreon-paloalto-signatures",
+            "fields": [
+                {
+                    "datafield_id": 3229,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 3230,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 3233,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 3235,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 3236,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 3238,
+                    "is_required": "n",
+                    "var_filter": null
+                }
+            ],
+            "imports": [
+                "nx-st-agentless-snmp-centreon-paloalto"
+            ],
+            "object_name": "nx-st-agentless-snmp-centreon-paloalto-signatures",
+            "object_type": "template",
+            "uuid": "bc8729b6-4a5d-4ad5-8304-17feebb51bf4"
+        },
+        "nx-st-agentless-snmp-centreon-paloalto-cpu": {
+            "check_command": "nx-c-centreon-paloalto-cpu",
+            "fields": [
+                {
+                    "datafield_id": 4013,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 4016,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 4012,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 4009,
+                    "is_required": "n",
+                    "var_filter": null
+                }
+            ],
+            "imports": [
+                "nx-st-agentless-snmp-centreon-paloalto"
+            ],
+            "object_name": "nx-st-agentless-snmp-centreon-paloalto-cpu",
+            "object_type": "template",
+            "uuid": "c7403246-9f30-4f87-8964-957f114eace7"
+        },
+        "nx-st-agentless-snmp-centreon-paloalto-gp-usage": {
+            "check_command": "nx-c-centreon-paloalto-gp-usage",
+            "fields": [
+                {
+                    "datafield_id": 4031,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 4028,
+                    "is_required": "n",
+                    "var_filter": null
+                }
+            ],
+            "imports": [
+                "nx-st-agentless-snmp-centreon-paloalto"
+            ],
+            "object_name": "nx-st-agentless-snmp-centreon-paloalto-gp-usage",
+            "object_type": "template",
+            "uuid": "1726b8a1-2af0-44f3-8d6d-daec08a022f1"
+        },
+        "nx-st-agentless-snmp-centreon-paloalto-hardware": {
+            "check_command": "nx-c-centreon-paloalto-hardware",
+            "fields": [
+                {
+                    "datafield_id": 4024,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 4025,
+                    "is_required": "n",
+                    "var_filter": null
+                }
+            ],
+            "imports": [
+                "nx-st-agentless-snmp-centreon-paloalto"
+            ],
+            "object_name": "nx-st-agentless-snmp-centreon-paloalto-hardware",
+            "object_type": "template",
+            "uuid": "9f83c6dc-9df9-44b9-9449-cada15700e79"
+        },
+        "nx-st-agentless-snmp-centreon-paloalto-interfaces": {
+            "check_command": "nx-c-centreon-paloalto-interfaces",
+            "fields": [
+                {
+                    "datafield_id": 2773,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 2771,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 2776,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 2794,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 2791,
+                    "is_required": "n",
+                    "var_filter": null
+                }
+            ],
+            "imports": [
+                "nx-st-agentless-snmp-centreon-paloalto"
+            ],
+            "object_name": "nx-st-agentless-snmp-centreon-paloalto-interfaces",
+            "object_type": "template",
+            "uuid": "7e49963a-8a38-4e40-814e-4401f9f1ad65",
+            "vars": {
+                "nx_centreon_plugin_retention_statefile_dir": "/neteye/shared/icinga2/data/lib/centreon-plugins/"
+            }
+        },
+        "nx-st-agentless-snmp-centreon-paloalto-memory": {
+            "check_command": "nx-c-centreon-paloalto-memory",
+            "fields": [
+                {
+                    "datafield_id": 4006,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 4004,
+                    "is_required": "n",
+                    "var_filter": null
+                }
+            ],
+            "imports": [
+                "nx-st-agentless-snmp-centreon-paloalto",
+                "nx-st-active-centreon-plugin-retention"
+            ],
+            "object_name": "nx-st-agentless-snmp-centreon-paloalto-memory",
+            "object_type": "template",
+            "uuid": "35ee4dda-e116-4d52-afd4-f452cea1591c"
+        },
+        "nx-st-agentless-snmp-centreon-paloalto-sessions": {
+            "check_command": "nx-c-centreon-paloalto-sessions",
+            "fields": [
+                {
+                    "datafield_id": 4021,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 4019,
+                    "is_required": "n",
+                    "var_filter": null
+                }
+            ],
+            "imports": [
+                "nx-st-agentless-snmp-centreon-paloalto"
+            ],
+            "object_name": "nx-st-agentless-snmp-centreon-paloalto-sessions",
+            "object_type": "template",
+            "uuid": "6c5c4bf2-680b-4d9d-8308-c9e56f88cb6d"
+        },
+        "nx-st-agentless-snmp-centreon-paloalto": {
+            "fields": [],
+            "imports": [
+                "nx-st-agentless-snmp-centreon"
+            ],
+            "object_name": "nx-st-agentless-snmp-centreon-paloalto",
+            "object_type": "template",
+            "uuid": "10622988-e913-4c8a-a1a6-7e8b73b8fb87"
         }
     },
+
     "Datafield": {
         "258": {
             "category_id": null,
@@ -191,6 +414,304 @@
             "format": null,
             "originalId": "265",
             "settings": {}
+        },
+
+        "3226": {
+            "uuid": "d311828c-7acd-4bdd-80a4-27a5d988ddde",
+            "varname": "nx_centreon_paloalto_cluster_threshold_overload",
+            "caption": "[NX] Centreon PaloAlto Cluster Status Threshold Overload",
+            "description": "Set to overload default threshold value. Example: --threshold-overload='peer,critical,active' --threshold-overload='current,critical,passive'",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto"
+        },
+        "3229": {
+            "uuid": "ebce5222-dccb-4c28-8312-ab55bc8175f8",
+            "varname": "nx_centreon_paloalto_signatures_critical_av_update",
+            "caption": "[NX] Centreon PaloAlto Signatures Critical AV Update",
+            "description": "Set critical threshold for av-update",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto"
+        },
+        "3230": {
+            "uuid": "d3506af9-fb15-422a-9a4e-e348d8c8bd18",
+            "varname": "nx_centreon_paloalto_signatures_critical_threat_update",
+            "caption": "[NX] Centreon PaloAlto Signatures Critical Threat Update",
+            "description": "Set critical threshold for threat-update",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto"
+        },
+        "3233": {
+            "uuid": "64c7fc10-7af6-4a4e-94f9-7fa25f99d103",
+            "varname": "nx_centreon_paloalto_signatures_critical_wildfire_update",
+            "caption": "[NX] Centreon PaloAlto Signatures Critical Wildfire Update",
+            "description": "Set critical threshold for wildfire-update",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto"
+        },
+        "3235": {
+            "uuid": "193b5d51-c442-44a4-b65b-bdf9029dc64b",
+            "varname": "nx_centreon_paloalto_signatures_warning_av_update",
+            "caption": "[NX] Centreon PaloAlto Signatures Warning AV Update",
+            "description": "Set warning threshold for av-update",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto"
+        },
+        "3236": {
+            "uuid": "1c94869d-e32b-41da-9e1a-5a2fad2800e1",
+            "varname": "nx_centreon_paloalto_signatures_warning_threat_update",
+            "caption": "[NX] Centreon PaloAlto Signatures Warning Threat Update",
+            "description": "Set warning threshold for threat-update",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto"
+        },
+        "3238": {
+            "uuid": "3545def2-3065-4abb-b26b-6e241c09523a",
+            "varname": "nx_centreon_paloalto_signatures_warning_wildfire_update",
+            "caption": "[NX] Centreon PaloAlto Signatures Warning Wildfire Update",
+            "description": "Set warning threshold for wildfire-update",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto"
+        },
+        "4013": {
+            "uuid": "e974bcba-fb4b-4839-8e49-60805b839e59",
+            "varname": "nx_centreon_paloalto_cpu_data_critical",
+            "caption": "[NX] Centreon PaloAlto CPU Data Plane Critical",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto"
+        },
+        "4016": {
+            "uuid": "f5a73b5e-eea2-44f1-81b3-35ed14742298",
+            "varname": "nx_centreon_paloalto_cpu_data_warning",
+            "caption": "[NX] Centreon PaloAlto CPU Data Plane Warning",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto"
+        },
+        "4012": {
+            "uuid": "b9a5138d-6bf9-45b0-91d2-08e195b72451",
+            "varname": "nx_centreon_paloalto_cpu_mgmt_critical",
+            "caption": "[NX] Centreon PaloAlto CPU Management Plane Critical",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto"
+        },
+        "4009": {
+            "uuid": "4c5c9b19-78bd-4ac9-962e-680b5cadfd03",
+            "varname": "nx_centreon_paloalto_cpu_mgmt_warning",
+            "caption": "[NX] Centreon PaloAlto CPU Management Plane Warning",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto"
+        },
+        "4031": {
+            "uuid": "3a7ea331-0340-4f8e-b106-44ec594114fe",
+            "varname": "nx_centreon_paloalto_gp_usage_critical",
+            "caption": "[NX] Centreon PaloAlto GP Usage Critical",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto"
+        },
+        "4028": {
+            "uuid": "409d7c9b-7341-43a3-ab4a-b3d2433247b4",
+            "varname": "nx_centreon_paloalto_gp_usage_warning",
+            "caption": "[NX] Centreon PaloAlto GP Usage Warning",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto"
+        },
+        "4024": {
+            "uuid": "b5c32b0b-8147-4336-96a1-998c2192cb56",
+            "varname": "nx_centreon_paloalto_hardware_component",
+            "caption": "[NX] Centreon PaloAlto Hardware Component",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto"
+        },
+        "4025": {
+            "uuid": "c758ae6b-0c94-4372-a254-ef5cd618fd69",
+            "varname": "nx_centreon_paloalto_hardware_filter",
+            "caption": "[NX] Centreon PaloAlto Hardware Filter",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto"
+        },
+        "2773": {
+            "uuid": "79b8c515-5daf-4c48-a075-52c29d265756",
+            "varname": "nx_centreon_paloalto_filter_status",
+            "caption": "[NX] Centreon PaloAlto Filter Status",
+            "description": "UP or DOWN",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto"
+        },
+        "2771": {
+            "uuid": "84bfdcc8-7cd4-43eb-b5bf-18019261ba40",
+            "varname": "nx_centreon_paloalto_interfaces_interface",
+            "caption": "[NX] Centreon PaloAlto Interfaces Interface",
+            "description": "Set the interface (number expected) example: 1,2,... (empty means 'check all interfaces').",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto"
+        },
+        "2776": {
+            "uuid": "b289d043-bd99-4447-953c-0c5cbf7774c4",
+            "varname": "nx_centreon_paloalto_interfaces_name",
+            "caption": "[NX] Centreon PaloAlto Interfaces Name",
+            "description": "Allows you to define the interface (in option --interface) by name instead of OID index. The name matching mode supports regular expressions.",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeBoolean",
+            "format": null,
+            "settings": {},
+            "category": "[NX] Centreon plugin PaloAlto"
+        },
+        "2794": {
+            "uuid": "0e43ebc9-e70f-421e-ac84-f82f92cbffbb",
+            "varname": "nx_centreon_paloalto_interfaces_oid_display",
+            "caption": "[NX] Centreon PaloAlto Interfaces Oid Display",
+            "description": "Define the OID that will be used to name the interfaces (default: ifName) (values: ifDesc, ifAlias, ifName, IpAddr).",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeDatalist",
+            "format": null,
+            "settings": {
+                "behavior": "suggest_strict",
+                "data_type": "string",
+                "datalist": "[NX] Centreon PaloAlto Interfaces Oid Display"
+            },
+            "category": "[NX] Centreon plugin PaloAlto"
+        },
+        "2791": {
+            "uuid": "6f17011b-4072-42d5-9e57-4ecb4731aba0",
+            "varname": "nx_centreon_paloalto_interfaces_oid_filter",
+            "caption": "[NX] Centreon PaloAlto Interfaces Oid Filter",
+            "description": "Define the OID to be used to filter interfaces (default: ifName) (values: ifDesc, ifAlias, ifName, IpAddr).",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeDatalist",
+            "format": null,
+            "settings": {
+                "behavior": "suggest_strict",
+                "data_type": "string",
+                "datalist": " [NX] Centreon PaloAlto Interfaces Oid Filter"
+            },
+            "category": "[NX] Centreon plugin PaloAlto"
+        },
+        "4006": {
+            "uuid": "110454a3-78a0-40ad-af8e-fde7a2bc5ae9",
+            "varname": "nx_centreon_paloalto_memory_critical_usage",
+            "caption": "[NX] Centreon PaloAlto Memory Critical Usage",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto"
+        },
+        "4004": {
+            "uuid": "a720ed43-0b22-475c-a67c-6a8d79f213ba",
+            "varname": "nx_centreon_paloalto_memory_warning_usage",
+            "caption": "[NX] Centreon PaloAlto Memory Warning Usage",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto"
+        },
+        "4021": {
+            "uuid": "78b4e688-fa61-464e-9758-358efb2d3ace",
+            "varname": "nx_centreon_paloalto_sessions_active_critical",
+            "caption": "[NX] Centreon PaloAlto Session Active Critical",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto"
+        },
+        "4019": {
+            "uuid": "43785bd2-435c-4d1d-a07c-ab6b11267a79",
+            "varname": "nx_centreon_paloalto_sessions_active_warning",
+            "caption": "[NX] Centreon PaloAlto Session Active Warning",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto"
+        }
+    },
+    "DatafieldCategory": {
+        "[NX] Centreon plugin PaloAlto": {
+            "category_name": "[NX] Centreon plugin PaloAlto",
+            "description": "Centreon plugin PaloAlto",
+            "originalId": "83"
         }
     }
 }
