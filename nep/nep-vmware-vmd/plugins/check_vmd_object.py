@@ -1190,8 +1190,7 @@ class VCenterServer:
         logging.info("Loading data for VCenter Server " + vcenterserver_name + ".")
         logging.debug("VCenter Server Name: '" + vcenterserver_name + "'")
 
-        query = (
-            """
+        query = """
             SELECT
             s.id AS id,
             s.vcenter_id AS vcenter_id,
@@ -1200,7 +1199,6 @@ class VCenterServer:
             FROM vcenter_server s INNER JOIN vcenter v ON v.id = s.vcenter_id
             WHERE s.host = %s
         """
-        )
 
         if vmd_connection is None:
             raise ArgumentValueError(
@@ -1451,7 +1449,7 @@ class VirtualMachineObject(VMDObject):
 
         logging.debug("Loading Virtual Machine data from VMD Database.")
 
-        data_query = f"""
+        data_query = """
 SELECT
 vm.hardware_memorymb * 1024                                                AS virtualmemory_total,
 vm.hardware_numcpu                                                         AS vcpu_Total,
@@ -1876,8 +1874,7 @@ class HostSystemObject(VMDObject):
         )
 
         logging.debug("Loading Host System data from VMD Database.")
-        data_query = (
-            """
+        data_query = """
 SELECT
 hardware_cpu_mhz                      * 1000000 AS cpu_core_frequency,
 hardware_cpu_packages                           AS cpu_sockets_total,
@@ -1890,7 +1887,6 @@ WHERE vcenter_uuid = UNHEX(%s)
   AND uuid = UNHEX(%s)
 ;
 """
-        )
 
         params = (
             vcenter_server.GetUUId(),
@@ -1933,8 +1929,7 @@ WHERE vcenter_uuid = UNHEX(%s)
         # Gathering object metrics
         if metric_factory:
             logging.debug("Loading Host System metrics from VMD Database.")
-            metrics_query = (
-                """
+            metrics_query = """
 SELECT
 overall_cpu_usage    * 1000000 AS cpu_usage,
 overall_memory_usage_mb * 1024 AS memory_usage,
@@ -1945,7 +1940,6 @@ WHERE vcenter_uuid = UNHEX(%s)
   AND uuid = UNHEX(%s)
 ;
 """
-            )
             params = (
                 vcenter_server.GetUUId(),
                 self.GetUUId(),
@@ -2025,8 +2019,7 @@ WHERE vcenter_uuid = UNHEX(%s)
                     }
                 )
 
-            sensors_query = (
-                """
+            sensors_query = """
 SELECT
 health_state AS state,
 COUNT(*) AS sensors_count
@@ -2036,7 +2029,6 @@ WHERE vcenter_uuid = UNHEX(%s)
 GROUP BY health_state
 ;
 """
-            )
             params = (
                 vcenter_server.GetUUId(),
                 self.GetUUId(),
@@ -2171,8 +2163,7 @@ class DatastoreObject(VMDObject):
         )
 
         logging.debug("Loading Datastore data from VMD Database.")
-        data_query = (
-            """
+        data_query = """
 SELECT
 capacity AS diskspace_total,
 (IFNULL(multiple_host_access, 'n') = 'n') AS local_access
@@ -2181,7 +2172,6 @@ WHERE vcenter_uuid = UNHEX(%s)
   AND uuid = UNHEX(%s)
 ;
 """
-        )
         params = (
             vcenter_server.GetUUId(),
             self.GetUUId(),
@@ -2215,8 +2205,7 @@ WHERE vcenter_uuid = UNHEX(%s)
         # Gathering object metrics
         if metric_factory:
             logging.debug("Loading Datastore metrics from VMD Database.")
-            metrics_query = (
-                """
+            metrics_query = """
 SELECT
 free_space  AS diskspace_available,
 uncommitted AS diskspace_uncommitted
@@ -2225,7 +2214,6 @@ WHERE vcenter_uuid = UNHEX(%s)
   AND uuid = UNHEX(%s)
 ;
 """
-            )
             params = (
                 vcenter_server.GetUUId(),
                 self.GetUUId(),
@@ -2353,8 +2341,7 @@ class ResourcePoolObject(VMDObject):
         )
 
         logging.debug("Loading Resource Pool data from VMD Database.")
-        data_query = (
-            """
+        data_query = """
 SELECT
 COUNT(*) AS vm_number,
 SUM(hardware_memorymb) * 1024 AS virtual_memory_allocated
@@ -2363,7 +2350,6 @@ WHERE vcenter_uuid = UNHEX(%s)
   AND uuid = UNHEX(%s)
 ;
 """
-        )
 
         params = (
             vcenter_server.GetUUId(),
@@ -2400,8 +2386,7 @@ WHERE vcenter_uuid = UNHEX(%s)
         # Gathering object metrics
         if metric_factory:
             logging.debug("Loading Resource Pool metrics from VMD Database.")
-            metrics_query = (
-                """
+            metrics_query = """
 SELECT
 SUM(q.overall_cpu_demand          * 1000000) AS total_cpu_demanded,
 SUM(q.overall_cpu_usage           * 1000000) AS total_cpu_used,
@@ -2420,7 +2405,6 @@ WHERE v.vcenter_uuid = UNHEX(%s)
   AND v.resource_pool_uuid = UNHEX(%s)
 ;
 """
-            )
             params = (
                 vcenter_server.GetUUId(),
                 self.GetUUId(),
@@ -2578,8 +2562,7 @@ class ClusterComputeResourceObject(VMDObject):
         )
 
         logging.debug("Loading Cluster Compute Resource data from VMD Database.")
-        data_query = (
-            """
+        data_query = """
 SELECT
 count(*)                                                 AS hostsystems_number,
 SUM(h.hardware_cpu_mhz * h.hardware_cpu_cores) * 1000000 AS cpu_capacity_total,
@@ -2592,7 +2575,6 @@ WHERE o.vcenter_uuid = UNHEX(%s)
   AND p.uuid = UNHEX(%s)
 ;
 """
-        )
         params = (
             vcenter_server.GetUUId(),
             self.GetUUId(),
@@ -2639,8 +2621,7 @@ WHERE o.vcenter_uuid = UNHEX(%s)
         # Gathering object metrics
         if metric_factory:
             logging.debug("Loading Cluster Compute Resource metrics from VMD Database.")
-            metrics_query = (
-                """
+            metrics_query = """
 SELECT
 SUM(q.overall_cpu_usage       * 1000000) AS total_cpu_used,
 SUM(q.overall_memory_usage_mb * 1024)    AS total_memory_usage
@@ -2652,7 +2633,6 @@ WHERE o.vcenter_uuid = UNHEX(%s)
   AND p.uuid = UNHEX(%s)
 ;
 """
-            )
             params = (
                 vcenter_server.GetUUId(),
                 self.GetUUId(),
