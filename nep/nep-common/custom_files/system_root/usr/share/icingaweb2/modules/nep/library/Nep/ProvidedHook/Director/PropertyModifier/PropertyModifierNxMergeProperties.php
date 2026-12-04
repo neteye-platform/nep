@@ -59,9 +59,49 @@ class PropertyModifierNxMergeProperties extends PropertyModifierHook
         return true;
     }
 
+    /**
+     * Creates a copy of an imported value before it is merged, so changes to nested
+     * data in the merged result cannot affect the original source value.
+     *
+     * Arrays and stdClass properties are copied recursively because either can contain
+     * further mutable arrays or stdClass values. Array keys are retained, and stdClass
+     * values remain objects rather than being converted to arrays. Scalars and null are
+     * returned unchanged because they cannot be mutated through a shared reference.
+     *
+     * This supports the data shapes expected from database, CSV, and JSON sources.
+     * Other object types are rejected, and cyclic references are not supported.
+     *
+     * @param mixed $value The imported value to copy.
+     * @return mixed A recursively independent copy, preserving supported value types.
+     * @throws \UnexpectedValueException If the value contains an unsupported type.
+     */
     protected function deepCopy($value)
     {
-        return unserialize(serialize($value));
+        if (is_array($value)) {
+            $copy = [];
+            foreach ($value as $key => $item) {
+                $copy[$key] = $this->deepCopy($item);
+            }
+
+            return $copy;
+        }
+
+        if (is_object($value) && get_class($value) === \stdClass::class) {
+            $copy = new \stdClass();
+            foreach ($value as $key => $item) {
+                $copy->{$key} = $this->deepCopy($item);
+            }
+
+            return $copy;
+        }
+
+        if ($value === null || is_scalar($value)) {
+            return $value;
+        }
+
+        throw new \UnexpectedValueException(
+            'Cannot deep-copy value of type: ' . gettype($value)
+        );
     }
 
     /**
