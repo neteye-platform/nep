@@ -193,7 +193,8 @@ json_parse() {
     exit
   }
 
-  local OPTIND opt r q c a x filter
+  local OPTIND opt r q c a x filter raw= quiet= continue= across= arg
+  local -a args=() cmd=() jq_options=()
   while getopts ":rqcax:" opt; do
     case "${opt}" in
     r) raw=1 ;;
@@ -222,7 +223,10 @@ json_parse() {
     if [[ -n ${across:-} ]]; then
       filter=".[]${filter}"
     fi
-    jq "${raw:+-r}" "$filter"
+    if [[ -n ${raw:-} ]]; then
+      jq_options=(-r)
+    fi
+    jq "${jq_options[@]}" "$filter"
     ;;
   esac
 }
@@ -494,6 +498,11 @@ cpu) # Check memory usage
     value=$(echo $esstatus | json_parse -x 'nodes|' -x '[]' -x process -x cpu -x percent)
   else
     value=$(echo $esstatus | json_parse -x nodes -x process -x cpu -x percent)
+  fi
+
+  if [[ ! ${value:-} =~ ^[0-9]+$ ]]; then
+    echo "ES SYSTEM UNKNOWN - Unable to retrieve numeric CPU usage from Elasticsearch"
+    exit "$STATE_UNKNOWN"
   fi
 
   if [ -n "${warning}" ] || [ -n "${critical}" ]; then
