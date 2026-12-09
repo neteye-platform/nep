@@ -20,7 +20,6 @@ import sys
 import tempfile
 from argparse import Namespace
 from datetime import datetime
-from logging import Logger
 from typing import Tuple
 
 DESCRIPTION = """
@@ -35,9 +34,6 @@ Examples:
 """
 
 LOG_DIR = "/neteye/local/smsd/log"
-NOTIFICATION_LOG_FILE: str = os.path.join(LOG_DIR, "notification.log")
-SMS_LOG_FILE: str = os.path.join(LOG_DIR, "sms-notification.log")
-RING_LOG_FILE: str = os.path.join(LOG_DIR, "phone-call.log")
 
 DEFAULT_SPOOL_PATH: str = "/neteye/local/smsd/data/spool/outgoing"
 DEFAULT_SPOOL_USER: str = "icinga"
@@ -350,7 +346,7 @@ def parse_arguments() -> Namespace:
     return parser.parse_args()
 
 
-def setup_logging(verbose: bool, notification_log_file: str) -> Logger:
+def setup_logging(verbose: bool, notification_log_file: str) -> logging.Logger:
     """Configure and return a logger that writes to file and stdout."""
     os.makedirs(os.path.dirname(notification_log_file), mode=0o755, exist_ok=True)
 
@@ -383,13 +379,15 @@ def get_log_paths(log_dir: str) -> Tuple[str, str, str]:
     )
 
 
-def initialize_log_files(logger: Logger, sms_log_file: str, ring_log_file: str) -> None:
+def initialize_log_files(
+    logger: logging.Logger, sms_log_file: str, ring_log_file: str
+) -> None:
     """Create dedicated SMS and ring audit log files if they do not exist."""
     for log_file in [sms_log_file, ring_log_file]:
         if not os.path.exists(log_file):
             with open(log_file, "a"):
                 pass
-            os.chmod(log_file, 0o664)
+            os.chmod(log_file, 0o600)
             logger.info("Created log file: %s", log_file)
 
 
@@ -411,7 +409,7 @@ def write_smsd_file(
     spool_user: str,
     spool_group: str,
     spool_server: str,
-    logger: Logger,
+    logger: logging.Logger,
 ) -> str:
     """Write an SMSD command file and deliver it locally or via rsync.
 
@@ -430,9 +428,9 @@ def write_smsd_file(
     fd, tmp_path = tempfile.mkstemp(prefix=file_prefix, dir=tmp_dir)
     try:
         try:
-            os.fchmod(fd, 0o640)
+            os.fchmod(fd, 0o600)
         except AttributeError:
-            os.chmod(tmp_path, 0o640)
+            os.chmod(tmp_path, 0o600)
 
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
             f.write(payload)
@@ -470,7 +468,7 @@ def write_smsd_file(
         final_path = os.path.join(spool_path, os.path.basename(tmp_path))
         final_path = shutil.move(tmp_path, final_path)
         os.chown(final_path, uid, gid)
-        os.chmod(final_path, 0o640)
+        os.chmod(final_path, 0o600)
         logger.info(f"Delivered file to local spool: {final_path}")
         return final_path
 
@@ -529,7 +527,7 @@ def build_ring_payload(args: Namespace) -> str:
     return f"To: {target_number}\nVoicecall: yes\n\nTONE: {tone}"
 
 
-def send_sms(args: Namespace, logger: Logger, sms_log_file: str) -> int:
+def send_sms(args: Namespace, logger: logging.Logger, sms_log_file: str) -> int:
     """Send SMS notification by writing a `send.*` file into SMSD spool."""
     # Build the final SMS text envelope to be dropped in the outgoing spool.
     payload = build_sms_payload(args)
@@ -559,7 +557,7 @@ def send_sms(args: Namespace, logger: Logger, sms_log_file: str) -> int:
         return 1
 
 
-def send_ring(args: Namespace, logger: Logger, ring_log_file: str) -> int:
+def send_ring(args: Namespace, logger: logging.Logger, ring_log_file: str) -> int:
     """Send ring notification by writing a `phone.*` file into SMSD spool."""
     try:
         # Prepare ring payload in SMSD-compatible voicecall format.

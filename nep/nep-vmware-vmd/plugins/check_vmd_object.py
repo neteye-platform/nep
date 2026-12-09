@@ -1190,20 +1190,15 @@ class VCenterServer:
         logging.info("Loading data for VCenter Server " + vcenterserver_name + ".")
         logging.debug("VCenter Server Name: '" + vcenterserver_name + "'")
 
-        query = (
-            """
+        query = """
             SELECT
             s.id AS id,
             s.vcenter_id AS vcenter_id,
             s.HOST AS hostname,
             HEX(v.instance_uuid) AS uuid
             FROM vcenter_server s INNER JOIN vcenter v ON v.id = s.vcenter_id
-            WHERE s.host = '"""
-            + vcenterserver_name
-            + """'
-            ;
+            WHERE s.host = %s
         """
-        )
 
         if vmd_connection is None:
             raise ArgumentValueError(
@@ -1223,7 +1218,7 @@ class VCenterServer:
             )
 
         cursor = vmd_connection.cursor()
-        cursor.execute(query)
+        cursor.execute(query, (vcenterserver_name,))
         data = cursor.fetchall()
 
         if len(data) < 1:
@@ -1454,7 +1449,7 @@ class VirtualMachineObject(VMDObject):
 
         logging.debug("Loading Virtual Machine data from VMD Database.")
 
-        data_query = f"""
+        data_query = """
 SELECT
 vm.hardware_memorymb * 1024                                                AS virtualmemory_total,
 vm.hardware_numcpu                                                         AS vcpu_Total,
@@ -1490,12 +1485,16 @@ LEFT JOIN host_system hs ON vm.runtime_host_uuid = hs.uuid
 LEFT JOIN vm_quick_stats vmqs ON vm.uuid = vmqs.uuid
 LEFT JOIN vm_datastore_usage vmdsu
     ON vm.vcenter_uuid = vmdsu.vcenter_uuid AND vm.uuid = vmdsu.vm_uuid
-WHERE vm.vcenter_uuid = UNHEX('{vcenter_server.GetUUId()}')
-AND vm.uuid = UNHEX('{self.GetUUId()}')
+WHERE vm.vcenter_uuid = UNHEX(%s)
+  AND vm.uuid = UNHEX(%s)
 ;
 """
+        params = (
+            vcenter_server.GetUUId(),
+            self.GetUUId(),
+        )
         cursor = vmd_connection.cursor()
-        cursor.execute(data_query)
+        cursor.execute(data_query, params)
 
         data = cursor.fetchall()
 
@@ -1773,19 +1772,23 @@ AND vm.uuid = UNHEX('{self.GetUUId()}')
                 )
 
         logging.debug("Loading Guest Disk metrics from VMD Database.")
-        guest_disks_query = f"""
+        guest_disks_query = """
 SELECT
 disk_path AS disk_name,
 capacity,
 free_space
 FROM
 vm_disk_usage
-WHERE vcenter_uuid = UNHEX('{vcenter_server.GetUUId()}')
-AND vm_uuid = UNHEX('{self.GetUUId()}')
+WHERE vcenter_uuid = UNHEX(%s)
+  AND vm_uuid = UNHEX(%s)
 ;
 """
+        params = (
+            vcenter_server.GetUUId(),
+            self.GetUUId(),
+        )
         cursor = vmd_connection.cursor()
-        cursor.execute(guest_disks_query)
+        cursor.execute(guest_disks_query, params)
         data = cursor.fetchall()
 
         if len(data) < 1:
@@ -1871,8 +1874,7 @@ class HostSystemObject(VMDObject):
         )
 
         logging.debug("Loading Host System data from VMD Database.")
-        data_query = (
-            """
+        data_query = """
 SELECT
 hardware_cpu_mhz                      * 1000000 AS cpu_core_frequency,
 hardware_cpu_packages                           AS cpu_sockets_total,
@@ -1881,18 +1883,17 @@ hardware_cpu_threads                            AS cpu_thread_total,
 hardware_cpu_mhz * hardware_cpu_cores * 1000000 AS cpu_capacity_total,
 hardware_memory_size_mb * 1024                  AS memory_total
 FROM host_system
-WHERE vcenter_uuid = UNHEX('"""
-            + vcenter_server.GetUUId()
-            + """')
-AND uuid = UNHEX('"""
-            + self.GetUUId()
-            + """')
+WHERE vcenter_uuid = UNHEX(%s)
+  AND uuid = UNHEX(%s)
 ;
 """
-        )
 
+        params = (
+            vcenter_server.GetUUId(),
+            self.GetUUId(),
+        )
         cursor = vmd_connection.cursor()
-        cursor.execute(data_query)
+        cursor.execute(data_query, params)
         data = cursor.fetchall()
 
         if len(data) < 1:
@@ -1928,26 +1929,23 @@ AND uuid = UNHEX('"""
         # Gathering object metrics
         if metric_factory:
             logging.debug("Loading Host System metrics from VMD Database.")
-            metrics_query = (
-                """
+            metrics_query = """
 SELECT
 overall_cpu_usage    * 1000000 AS cpu_usage,
 overall_memory_usage_mb * 1024 AS memory_usage,
 uptime
 FROM
 host_quick_stats
-WHERE vcenter_uuid = UNHEX('"""
-                + vcenter_server.GetUUId()
-                + """')
-AND uuid = UNHEX('"""
-                + self.GetUUId()
-                + """')
+WHERE vcenter_uuid = UNHEX(%s)
+  AND uuid = UNHEX(%s)
 ;
 """
+            params = (
+                vcenter_server.GetUUId(),
+                self.GetUUId(),
             )
-
             cursor = vmd_connection.cursor()
-            cursor.execute(metrics_query)
+            cursor.execute(metrics_query, params)
             data = cursor.fetchall()
 
             if len(data) < 1:
@@ -2021,25 +2019,22 @@ AND uuid = UNHEX('"""
                     }
                 )
 
-            sensors_query = (
-                """
+            sensors_query = """
 SELECT
 health_state AS state,
 COUNT(*) AS sensors_count
 FROM host_sensor
-WHERE vcenter_uuid = UNHEX('"""
-                + vcenter_server.GetUUId()
-                + """')
-AND host_uuid = UNHEX('"""
-                + self.GetUUId()
-                + """')
+WHERE vcenter_uuid = UNHEX(%s)
+  AND host_uuid = UNHEX(%s)
 GROUP BY health_state
 ;
 """
+            params = (
+                vcenter_server.GetUUId(),
+                self.GetUUId(),
             )
-
             cursor = vmd_connection.cursor()
-            cursor.execute(sensors_query)
+            cursor.execute(sensors_query, params)
             data = cursor.fetchall()
 
             sensors_green = 0
@@ -2168,24 +2163,21 @@ class DatastoreObject(VMDObject):
         )
 
         logging.debug("Loading Datastore data from VMD Database.")
-        data_query = (
-            """
+        data_query = """
 SELECT
 capacity AS diskspace_total,
 (IFNULL(multiple_host_access, 'n') = 'n') AS local_access
 FROM datastore
-WHERE vcenter_uuid = UNHEX('"""
-            + vcenter_server.GetUUId()
-            + """')
-AND uuid = UNHEX('"""
-            + self.GetUUId()
-            + """')
+WHERE vcenter_uuid = UNHEX(%s)
+  AND uuid = UNHEX(%s)
 ;
 """
+        params = (
+            vcenter_server.GetUUId(),
+            self.GetUUId(),
         )
-
         cursor = vmd_connection.cursor()
-        cursor.execute(data_query)
+        cursor.execute(data_query, params)
         data = cursor.fetchall()
 
         if len(data) < 1:
@@ -2213,24 +2205,21 @@ AND uuid = UNHEX('"""
         # Gathering object metrics
         if metric_factory:
             logging.debug("Loading Datastore metrics from VMD Database.")
-            metrics_query = (
-                """
+            metrics_query = """
 SELECT
 free_space  AS diskspace_available,
 uncommitted AS diskspace_uncommitted
 FROM datastore
-WHERE vcenter_uuid = UNHEX('"""
-                + vcenter_server.GetUUId()
-                + """')
-AND uuid = UNHEX('"""
-                + self.GetUUId()
-                + """')
+WHERE vcenter_uuid = UNHEX(%s)
+  AND uuid = UNHEX(%s)
 ;
 """
+            params = (
+                vcenter_server.GetUUId(),
+                self.GetUUId(),
             )
-
             cursor = vmd_connection.cursor()
-            cursor.execute(metrics_query)
+            cursor.execute(metrics_query, params)
             data = cursor.fetchall()
 
             if len(data) < 1:
@@ -2352,24 +2341,22 @@ class ResourcePoolObject(VMDObject):
         )
 
         logging.debug("Loading Resource Pool data from VMD Database.")
-        data_query = (
-            """
+        data_query = """
 SELECT
 COUNT(*) AS vm_number,
 SUM(hardware_memorymb) * 1024 AS virtual_memory_allocated
 FROM virtual_machine
-WHERE vcenter_uuid = UNHEX('"""
-            + vcenter_server.GetUUId()
-            + """')
-AND uuid = UNHEX('"""
-            + self.GetUUId()
-            + """')
+WHERE vcenter_uuid = UNHEX(%s)
+  AND uuid = UNHEX(%s)
 ;
 """
-        )
 
+        params = (
+            vcenter_server.GetUUId(),
+            self.GetUUId(),
+        )
         cursor = vmd_connection.cursor()
-        cursor.execute(data_query)
+        cursor.execute(data_query, params)
         data = cursor.fetchall()
 
         if len(data) < 1:
@@ -2399,8 +2386,7 @@ AND uuid = UNHEX('"""
         # Gathering object metrics
         if metric_factory:
             logging.debug("Loading Resource Pool metrics from VMD Database.")
-            metrics_query = (
-                """
+            metrics_query = """
 SELECT
 SUM(q.overall_cpu_demand          * 1000000) AS total_cpu_demanded,
 SUM(q.overall_cpu_usage           * 1000000) AS total_cpu_used,
@@ -2415,18 +2401,16 @@ SUM(q.swapped_memory_mb           * 1024)    AS total_guest_memory_swapped,
 SUM(v.hardware_numcpu)                       AS total_vcpu
 FROM vm_quick_stats q
 INNER JOIN virtual_machine v ON q.uuid = v.uuid
-WHERE v.vcenter_uuid = UNHEX('"""
-                + vcenter_server.GetUUId()
-                + """')
-AND v.resource_pool_uuid = UNHEX('"""
-                + self.GetUUId()
-                + """')
+WHERE v.vcenter_uuid = UNHEX(%s)
+  AND v.resource_pool_uuid = UNHEX(%s)
 ;
 """
+            params = (
+                vcenter_server.GetUUId(),
+                self.GetUUId(),
             )
-
             cursor = vmd_connection.cursor()
-            cursor.execute(metrics_query)
+            cursor.execute(metrics_query, params)
             data = cursor.fetchall()
 
             if len(data) < 1:
@@ -2578,8 +2562,7 @@ class ClusterComputeResourceObject(VMDObject):
         )
 
         logging.debug("Loading Cluster Compute Resource data from VMD Database.")
-        data_query = (
-            """
+        data_query = """
 SELECT
 count(*)                                                 AS hostsystems_number,
 SUM(h.hardware_cpu_mhz * h.hardware_cpu_cores) * 1000000 AS cpu_capacity_total,
@@ -2588,18 +2571,16 @@ FROM
 object o
 INNER JOIN object p ON (o.parent_uuid = p.uuid)
 INNER JOIN host_system h ON (o.uuid = h.uuid)
-WHERE o.vcenter_uuid = UNHEX('"""
-            + vcenter_server.GetUUId()
-            + """')
-AND p.uuid = UNHEX('"""
-            + self.GetUUId()
-            + """')
+WHERE o.vcenter_uuid = UNHEX(%s)
+  AND p.uuid = UNHEX(%s)
 ;
 """
+        params = (
+            vcenter_server.GetUUId(),
+            self.GetUUId(),
         )
-
         cursor = vmd_connection.cursor()
-        cursor.execute(data_query)
+        cursor.execute(data_query, params)
         data = cursor.fetchall()
 
         if len(data) < 1:
@@ -2640,8 +2621,7 @@ AND p.uuid = UNHEX('"""
         # Gathering object metrics
         if metric_factory:
             logging.debug("Loading Cluster Compute Resource metrics from VMD Database.")
-            metrics_query = (
-                """
+            metrics_query = """
 SELECT
 SUM(q.overall_cpu_usage       * 1000000) AS total_cpu_used,
 SUM(q.overall_memory_usage_mb * 1024)    AS total_memory_usage
@@ -2649,18 +2629,16 @@ FROM
 object o
 INNER JOIN object p ON (o.parent_uuid = p.uuid)
 INNER JOIN host_quick_stats q ON (o.uuid = q.uuid)
-WHERE o.vcenter_uuid = UNHEX('"""
-                + vcenter_server.GetUUId()
-                + """')
-AND p.uuid = UNHEX('"""
-                + self.GetUUId()
-                + """')
+WHERE o.vcenter_uuid = UNHEX(%s)
+  AND p.uuid = UNHEX(%s)
 ;
 """
+            params = (
+                vcenter_server.GetUUId(),
+                self.GetUUId(),
             )
-
             cursor = vmd_connection.cursor()
-            cursor.execute(metrics_query)
+            cursor.execute(metrics_query, params)
             data = cursor.fetchall()
 
             if len(data) < 1:
@@ -3100,6 +3078,7 @@ try:
     print(output)
 
 except SystemExit:
+    # Ignore inner exits: the finally block exits with return_value.
     pass
 except Exception as e:
     print(NagiosMetricStatus.unknown.name + " - " + str(e))
@@ -3111,6 +3090,7 @@ finally:
         if connection:
             connection.close()
     except Exception:
+        # Best-effort cleanup: a failed close must not change the check result.
         pass
 
     sys.exit(return_value.value)
