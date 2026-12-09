@@ -6,15 +6,11 @@
 ####################################################
 
 import requests
-import urllib3
 import sys
 import re
 import argparse
 import logging
 from requests.auth import HTTPBasicAuth
-
-# Disable warnings for self-signed certs for Python >= 2.16.0
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 __version__ = "0.0.2"
 __version_date__ = "2024-09-25"
@@ -66,6 +62,7 @@ else:
     sys.exit(UNKNOWN_CODE)
 
 URL = "https://icinga2-master.neteyelocal:5665/v1/"
+system_ca_bundle = "/etc/pki/tls/certs/ca-bundle.crt"
 AUTH = HTTPBasicAuth(ACCOUNT_USR, password)
 headers = {"Content-Type": "application/json"}
 
@@ -75,7 +72,7 @@ datasets_service = []
 
 # GET HOSTS
 http_response = requests.get(
-    URL + "/objects/hosts/" + host, headers=headers, auth=AUTH, verify=False
+    URL + "/objects/hosts/" + host, headers=headers, auth=AUTH, verify=system_ca_bundle
 )
 if http_response.status_code == 200:
     logging.info("retrieve hosts datasets...")
@@ -95,7 +92,11 @@ data = {
     "attrs": ["name"],
 }
 http_response = requests.get(
-    URL + "/objects/services?", headers=headers, auth=AUTH, json=data, verify=False
+    URL + "/objects/services?",
+    headers=headers,
+    auth=AUTH,
+    json=data,
+    verify=system_ca_bundle,
 )
 
 if http_response.status_code == 200:

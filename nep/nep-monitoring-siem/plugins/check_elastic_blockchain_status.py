@@ -16,15 +16,11 @@ import json
 from datetime import datetime, timezone
 from requests.exceptions import ReadTimeout, ConnectionError
 
-# Disable warning for Self Signed Certs
-import urllib3
-
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
-
 headers = {"Content-Type": "application/json"}
 cert_path = "/neteye/local/elasticsearch/conf/monitoring-certs/certs/"
 cert_file = "NetEyeElasticCheck.crt.pem"
 key_file = "private/NetEyeElasticCheck.key.pem"
+system_ca_bundle = "/etc/pki/tls/certs/ca-bundle.crt"
 
 OK_CODE = 0
 WARNING_CODE = 1
@@ -171,12 +167,13 @@ try:
         headers=headers,
         data=json.dumps(payload_data),
         cert=(cert_path + cert_file, cert_path + key_file),
-        verify=False,
+        verify=system_ca_bundle,
     )
-except (ConnectionError, ReadTimeout):
+except (ConnectionError, ReadTimeout) as e:
     ## Error on Elastic
     logging.warning("Elastic connection error")
-    EXIT_CODE = UNKNOWN_CODE
+    print("UNKNOWN - Elasticsearch connection error: " + str(e))
+    sys.exit(UNKNOWN_CODE)
 
 if r.status_code == 200:
     # logging.info("The ILM policy named: '"+ lifecycle + "' already exists. \nPlease provide --override parameter if you want to clean all the configurations for this tenant.")
