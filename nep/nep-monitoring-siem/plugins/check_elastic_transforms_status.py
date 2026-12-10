@@ -13,18 +13,14 @@ import json
 import requests
 import sys
 
-# Disable warning for Self Signed Certs
-import urllib3
-
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
-
 headers = {"Content-Type": "application/json"}
 cert_path = "/neteye/local/elasticsearch/conf/monitoring-certs/certs/"
 cert_file = "NetEyeElasticCheck.crt.pem"
 key_file = "private/NetEyeElasticCheck.key.pem"
+system_ca_bundle = "/etc/pki/tls/certs/ca-bundle.crt"
 
 elasticsearch_url = "https://elasticsearch.neteyelocal:9200"
-tornado_url = "http://httpd.neteyelocal:8080/event/"
+tornado_url = "https://httpd.neteyelocal/tornado/webhook/event/"
 
 OK_CODE = 0
 WARNING_CODE = 1
@@ -36,8 +32,8 @@ UNKNOWN_CODE = 3
 # endregion
 
 ### MAIN ####
-__version__ = "0.1.1"
-__version_date__ = "2024-10-04"
+__version__ = "0.2.0"
+__version_date__ = "2026-12-04"
 
 # Arguments definition
 parser = argparse.ArgumentParser(
@@ -93,13 +89,17 @@ message = ""
 
 transforms = []
 
+# Tornado expects the webhook token as the "token" query parameter.
+tornado_session = requests.Session()
+tornado_session.params = {"token": secret}
+
 try:
     # This allows to perform a batch operation and retrieve all transforms since default size allowed is 100
     while True:
         response = requests.get(
             f"{elasticsearch_url}/_transform/_stats?size={SIZE}&from={FROM}",
             cert=(f"{cert_path}{cert_file}", f"{cert_path}{key_file}"),
-            verify=False,
+            verify=system_ca_bundle,
             timeout=120,
         )
 
@@ -121,19 +121,21 @@ try:
         # Update pagination index
         FROM += SIZE
 
+    # A successful Elasticsearch response with no transforms is a valid result.
     if not transforms:
         print(
-            "UNKNOWN - Error while querying Elasticsearch, no Transform has been returned"
+            "OK - No Transform found, no webhook sent to Tornado| 'TotalWebhooks'=0;;;0;"
         )
-        sys.exit(UNKNOWN_CODE)
+        sys.exit(OK_CODE)
 
     for t in transforms:
         # Send data to Tornado
-        request = requests.post(
-            f"{tornado_url}{webhook}?token={secret}",
+        # The collector on :8080 is HTTP-only; use the HTTPS Apache reverse proxy.
+        request = tornado_session.post(
+            f"{tornado_url}{webhook}",
             data=json.dumps(t),
             headers=headers,
-            verify=False,
+            verify=system_ca_bundle,
         )
         if request.status_code == 200:
             logging.debug(f"Webhook for {t['id']} sent to Tornado")

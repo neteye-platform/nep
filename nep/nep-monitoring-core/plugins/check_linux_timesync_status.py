@@ -59,17 +59,16 @@ def chronycSources(chk_resource):
     sources_out["service"] = {}
     sources_out["perfd"] = {}
 
-    if chk_resource == "falseticker":
-        falseticker_msg = "All of the configured sources are falseticker"
-        falseticker_status = 2
-        falseticker_cnt = 0
-    elif chk_resource == "sources":
-        c_sources_msg = "No synced source."
-        c_sources_status = 2
-        c_sources_available = 0
-        c_sources_unavailable = 0
-        c_sources_synchronized = 0
-        c_sources_unreliable = 0
+    falseticker_msg = "All of the configured sources are falseticker"
+    falseticker_status = 2
+    falseticker_cnt = 0
+
+    c_sources_msg = "No synced source."
+    c_sources_status = 2
+    c_sources_available = 0
+    c_sources_unavailable = 0
+    c_sources_synchronized = 0
+    c_sources_unreliable = 0
 
     sources_configured = 0
 
@@ -104,9 +103,7 @@ def chronycSources(chk_resource):
         r_status = falseticker_status
         r_msg = falseticker_msg
 
-    elif chk_resource == "sources":
-        r_name = "NTP Sources Status"
-
+    else:
         if c_sources_unavailable <= sources_configured // 2:
             if c_sources_synchronized > 0:
                 c_sources_status = 0
