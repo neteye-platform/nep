@@ -1,0 +1,67 @@
+{
+   "HostTemplate": {
+        "nx-ht-office365-tenant": {
+            "fields": [
+                {
+                    "datafield_id": 3595,
+                    "is_required": "y",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 3599,
+                    "is_required": "y",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 3598,
+                    "is_required": "y",
+                    "var_filter": null
+                }
+            ],
+            "imports": [
+                "nx-ht-virtual"
+            ],
+            "object_name": "nx-ht-office365-tenant",
+            "object_type": "template",
+            "uuid": "c181d027-a61f-4c07-9229-454ca3025eec"
+        }
+    },
+        "Datafield": {
+        "3595": {
+            "uuid": "440c497d-c0d6-41cb-a4ce-89a5f00b2412",
+            "varname": "nx_centreon_office365_clientID",
+            "caption": "[NX] Centreon Office 365 client ID",
+            "description": "Set Office 365 client ID",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Office365 Management API"
+        },
+        "3599": {
+            "uuid": "cdd988f7-3a6a-4714-845f-8f489235345d",
+            "varname": "nx_centreon_office365_clientSecret",
+            "caption": "[NX] Centreon Office 365 client Secret",
+            "description": "Set Office 365 client Secret",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Office365 Management API"
+        },
+        "3598": {
+            "uuid": "966a3b2c-d69b-4c5c-aed8-66834fff7686",
+            "varname": "nx_centreon_office365_tenantID",
+            "caption": "[NX] Centreon Office 365 tenant ID",
+            "description": "Set Office 365 tenant ID",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Office365 Management API"
+        }
+    }
+}
