@@ -23,7 +23,7 @@ key_file = "private/NetEyeElasticCheck.key.pem"
 system_ca_bundle = "/etc/pki/tls/certs/ca-bundle.crt"
 message = ""
 
-tornado_url = "http://neteye.neteyelocal:8080/event/"
+tornado_url = "https://httpd.neteyelocal/tornado/webhook/event/"
 
 OK_CODE = 0
 WARNING_CODE = 1
@@ -145,6 +145,7 @@ def SendToTornado(payload):
             data=json.dumps(payload),
             headers=headers,
             timeout=10,
+            verify=system_ca_bundle,
         )
         return r.status_code == 200
     except requests.exceptions.RequestException as e:
@@ -438,8 +439,6 @@ if EXIT_CODE == CRITICAL_CODE:
     )
 
 ## Common message
-# if tenant:
-#    message += "Tenant: " + tenant + "<br>"
 message += "Agent Type: " + agent + "<br>"
 message += "Ingest Time: " + time_field + "<br>"
 message += "Bucket Size: " + str(SIZE) + "<br>"

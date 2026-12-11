@@ -14,15 +14,11 @@ import re
 import sys
 import os
 
-# Disable warning for Self Signed Certs
-import urllib3
-
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
-
 headers = {"Content-Type": "application/json"}
 cert_path = "/neteye/local/elasticsearch/conf/monitoring-certs/certs/"
 cert_file = "NetEyeElasticCheck.crt.pem"
 key_file = "private/NetEyeElasticCheck.key.pem"
+system_ca_bundle = "/etc/pki/tls/certs/ca-bundle.crt"
 elasticsearch_url = "https://elasticsearch.neteyelocal:9200"
 
 OK_CODE = 0
@@ -39,7 +35,7 @@ def get_flood_stage():
         response = requests.get(
             f"{elasticsearch_url}/_cluster/settings?include_defaults=true",
             cert=(f"{cert_path}{cert_file}", f"{cert_path}{key_file}"),
-            verify=False,
+            verify=system_ca_bundle,
             timeout=120,
         )
         response.raise_for_status()
