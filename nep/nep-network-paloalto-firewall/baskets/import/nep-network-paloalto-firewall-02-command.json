@@ -1,10 +1,209 @@
 {
     "Command": {
-        "nx-c-cetreon-paloalto_ssh": {
+        "nx-c-centreon-paloalto-signatures": {
             "arguments": {
-                "--critical-status": {
-                    "value": "$paloalto_ssh_ipsec_tunnels_critical_status$"
+                "--critical-av-update": {
+                    "description": "Set critical threshold for av-update",
+                    "value": "$nx_centreon_paloalto_signatures_critical_av_update$"
                 },
+                "--critical-threat-update": {
+                    "description": "Set critical threshold for threat-update",
+                    "value": "$nx_centreon_paloalto_signatures_critical_threat_update$"
+                },
+                "--critical-wildfire-update": {
+                    "description": "Set critical threshold for wildfire-update",
+                    "value": "$nx_centreon_paloalto_signatures_critical_wildfire_update$"
+                },
+                "--mode": {
+                    "value": "signatures",
+                    "order": "1"
+                },
+                "--warning-av-update": {
+                    "description": "Set warning threshold for av-update",
+                    "value": "$nx_centreon_paloalto_signatures_warning_av_update$"
+                },
+                "--warning-threat-update": {
+                    "description": "Set warning threshold for threat-update",
+                    "value": "$nx_centreon_paloalto_signatures_warning_threat_update$"
+                },
+                "--warning-wildfire-update": {
+                    "description": "Set warning threshold for wildfire-update",
+                    "value": "$nx_centreon_paloalto_signatures_warning_wildfire_update$"
+                }
+            },
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-paloalto"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-centreon-paloalto-signatures",
+            "object_type": "object",
+            "uuid": "b4c520b1-f47c-4a50-a303-91ef953d6df8"
+        },
+        "nx-c-centreon-paloalto-cluster-status": {
+            "arguments": {
+                "--mode": {
+                    "value": "cluster-status",
+                    "order": "1"
+                },
+                "--threshold-overload": {
+                    "description": "Set to overload default threshold value. Example: --threshold-overload='peer,critical,active' --threshold-overload='current,critical,passive'",
+                    "value": "$nx_centreon_paloalto_cluster_threshold_overload$"
+                }
+            },
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-paloalto"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-centreon-paloalto-cluster-status",
+            "object_type": "object",
+            "uuid": "ce108e5c-ecce-459d-86d1-ec23cc458793"
+        },
+        "nx-c-centreon-paloalto-cpu": {
+            "arguments": {
+                "--critical-dataplane": "$nx_centreon_paloalto_cpu_data_critical$",
+                "--critical-managementplane": "$nx_centreon_paloalto_cpu_mgmt_critical$",
+                "--mode": {
+                    "value": "cpu",
+                    "order": "1"
+                },
+                "--warning-dataplane": "$nx_centreon_paloalto_cpu_data_warning$",
+                "--warning-managementplane": "$nx_centreon_paloalto_cpu_mgmt_warning$"
+            },
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-paloalto"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-centreon-paloalto-cpu",
+            "object_type": "object",
+            "uuid": "eb515b8b-fe3e-4a7b-b6ee-b8b7ec81f97c"
+        },
+        "nx-c-centreon-paloalto-gp-usage": {
+            "arguments": {
+                "--critical-tunnels-usage": "$nx_centreon_paloalto_gp_usage_critical$",
+                "--mode": {
+                    "value": "gp-usage",
+                    "order": "1"
+                },
+                "--warning-tunnels-usage": "$nx_centreon_paloalto_gp_usage_warning$"
+            },
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-paloalto"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-centreon-paloalto-gp-usage",
+            "object_type": "object",
+            "uuid": "aad29de0-dd39-4b78-aad7-898a49f7e890"
+        },
+        "nx-c-centreon-paloalto-hardware": {
+            "arguments": {
+                "--component": "$nx_centreon_paloalto_hardware_component$",
+                "--filter": "$nx_centreon_paloalto_hardware_filter$",
+                "--mode": {
+                    "value": "hardware",
+                    "order": "1"
+                }
+            },
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-paloalto"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-centreon-paloalto-hardware",
+            "object_type": "object",
+            "uuid": "2d49f7c4-22a2-46d0-8892-d8de94320118"
+        },
+        "nx-c-centreon-paloalto-interfaces": {
+            "arguments": {
+                "--add-status": {
+                    "value": "true",
+                    "order": "6"
+                },
+                "--add-traffic": {
+                    "value": "true",
+                    "order": "5"
+                },
+                "--filter-status": {
+                    "value": "$nx_centreon_paloalto_filter_status$",
+                    "order": "2"
+                },
+                "--interface": {
+                    "value": "$nx_centreon_paloalto_interfaces_interface$",
+                    "order": "3"
+                },
+                "--mode": {
+                    "value": "interfaces",
+                    "order": "1"
+                },
+                "--name": {
+                    "set_if": "$nx_centreon_paloalto_interfaces_name$",
+                    "set_if_format": "string",
+                    "order": "4"
+                },
+                "--oid-display": {
+                    "description": "Define the OID that will be used to name the interfaces (default: ifName) (values: ifDesc, ifAlias, ifName, IpAddr).",
+                    "value": "$nx_centreon_paloalto_interfaces_oid_display$",
+                    "order": "8"
+                },
+                "--oid-filter": {
+                    "description": "Define the OID to be used to filter interfaces (default: ifName) (values: ifDesc, ifAlias, ifName, IpAddr).",
+                    "value": "$nx_centreon_paloalto_interfaces_oid_filter$",
+                    "order": "7"
+                }
+            },
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-paloalto",
+                "nx-ct-centreon-plugin-retention"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-centreon-paloalto-interfaces",
+            "object_type": "object",
+            "uuid": "649f4607-8b6c-4609-a222-63265693d9d0"
+        },
+        "nx-c-centreon-paloalto-memory": {
+            "arguments": {
+                "--critical-usage": "$nx_centreon_paloalto_memory_critical_usage$",
+                "--mode": {
+                    "value": "memory",
+                    "order": "1"
+                },
+                "--warning-usage": "$nx_centreon_paloalto_memory_warning_usage$"
+            },
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-paloalto",
+                "nx-ct-centreon-plugin-retention"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-centreon-paloalto-memory",
+            "object_type": "object",
+            "uuid": "948b479c-0a44-4ee4-a060-3a3443f1382d"
+        },
+        "nx-c-centreon-paloalto-sessions": {
+            "arguments": {
+                "--critical-active": "$nx_centreon_paloalto_sessions_active_critical$",
+                "--mode": {
+                    "value": "sessions",
+                    "order": "1"
+                },
+                "--warning-active": "$nx_centreon_paloalto_sessions_active_warning$"
+            },
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-paloalto"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-centreon-paloalto-sessions",
+            "object_type": "object",
+            "uuid": "56eba39d-8000-46b7-a265-874d8e0e688e"
+        },
+        "nx-c-centreon-paloalto-ssh": {
+            "arguments": {
+                "--critical-status": "$paloalto_ssh_ipsec_tunnels_critical_status$",
                 "--filter-name": {
                     "description": "Filter tunnels by name (can be a regex)",
                     "value": "$paloalto_ssh_ipsec_tunnels_filter_name$"
@@ -13,25 +212,50 @@
                     "description": "Choose a mode",
                     "value": "$paloalto_ssh_mode_list$"
                 },
-                "--warning-status": {
-                    "value": "$paloalto_ssh_ipsec_tunnels_warning_status$"
-                },
-                "--verbose": {}
+                "--verbose": {},
+                "--warning-status": "$paloalto_ssh_ipsec_tunnels_warning_status$"
             },
-            "command": "\/usr\/lib\/centreon\/plugins\/centreon_paloalto_ssh.pl",
-            "disabled": false,
             "fields": [],
             "imports": [
-                "nx-ct-centreon-plugin-ssh",
+                "nx-ct-centreon-paloalto-ssh",
                 "nx-ct-centreon-plugin-retention"
             ],
-            "is_string": null,
             "methods_execute": "PluginCheck",
-            "object_name": "nx-c-cetreon-paloalto_ssh",
+            "object_name": "nx-c-centreon-paloalto-ssh",
             "object_type": "object",
-            "timeout": null,
-            "vars": {},
-            "zone": null
+            "uuid": "192d8459-0f58-4307-8c9c-0956245b0c52"
+        }
+    },
+    "CommandTemplate": {
+        "nx-ct-centreon-paloalto": {
+            "arguments": {
+                "--verbose": {
+                    "description": "Display extended status information (long output)."
+                }
+            },
+            "command": "/usr/lib/centreon/plugins/centreon_paloalto.pl",
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-plugin-snmp"
+            ],
+            "object_name": "nx-ct-centreon-paloalto",
+            "object_type": "template",
+            "uuid": "ff48c0e6-0393-43cc-88e6-bee7777c3744"
+        },
+        "nx-ct-centreon-paloalto-ssh": {
+            "arguments": {
+                "--verbose": {
+                    "description": "Display extended status information (long output)."
+                }
+            },
+            "command": "/usr/lib/centreon/plugins/centreon_paloalto_ssh.pl",
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-plugin-ssh"
+            ],
+            "object_name": "nx-ct-centreon-paloalto-ssh",
+            "object_type": "template",
+            "uuid": "2d85b3e0-4c74-4162-94a2-67178ad563b5"
         }
     }
 }
