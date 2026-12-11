@@ -1,0 +1,266 @@
+{
+    "ServiceTemplate": {
+        "nx-st-agentless-centreon-office365-tenant": {
+            "fields": [
+                {
+                    "datafield_id": 3595,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 3599,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 3598,
+                    "is_required": "n",
+                    "var_filter": null
+                }
+            ],
+            "imports": [
+                "nx-st-agentless"
+            ],
+            "object_name": "nx-st-agentless-centreon-office365-tenant",
+            "object_type": "template",
+            "uuid": "448839c1-1c77-4c0f-b3b6-940f28c0c825"
+        },
+        "nx-st-agentless-centreon-office365-tenant-status": {
+            "check_command": "nx-c-centreon-office365-service-status",
+            "fields": [
+                {
+                    "datafield_id": 3610,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 4049,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 3614,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 4048,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 4052,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 4045,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 3613,
+                    "is_required": "n",
+                    "var_filter": null
+                }
+            ],
+            "imports": [
+                "nx-st-agentless-centreon-office365-tenant"
+            ],
+            "object_name": "nx-st-agentless-centreon-office365-tenant-status",
+            "object_type": "template",
+            "uuid": "120ec050-d463-4015-96b8-b7adce820391"
+        },
+        "nx-st-agentless-centreon-office365-tenant-subscriptions": {
+            "check_command": "nx-c-centreon-office365-subscriptions",
+            "fields": [
+                {
+                    "datafield_id": 3616,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 3617,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 4042,
+                    "is_required": "n",
+                    "var_filter": null
+                }
+            ],
+            "imports": [
+                "nx-st-agentless-centreon-office365-tenant"
+            ],
+            "object_name": "nx-st-agentless-centreon-office365-tenant-subscriptions",
+            "object_type": "template",
+            "uuid": "0c03026f-4e06-43c8-a198-fda00783e1c3"
+        }
+    },
+    "Datafield": {
+        "3595": {
+            "uuid": "440c497d-c0d6-41cb-a4ce-89a5f00b2412",
+            "varname": "nx_centreon_office365_clientID",
+            "caption": "[NX] Centreon Office 365 client ID",
+            "description": "Set Office 365 client ID",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Office365 Management API"
+        },
+        "3599": {
+            "uuid": "cdd988f7-3a6a-4714-845f-8f489235345d",
+            "varname": "nx_centreon_office365_clientSecret",
+            "caption": "[NX] Centreon Office 365 client Secret",
+            "description": "Set Office 365 client Secret",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Office365 Management API"
+        },
+        "3598": {
+            "uuid": "966a3b2c-d69b-4c5c-aed8-66834fff7686",
+            "varname": "nx_centreon_office365_tenantID",
+            "caption": "[NX] Centreon Office 365 tenant ID",
+            "description": "Set Office 365 tenant ID",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Office365 Management API"
+        },
+        "3610": {
+            "uuid": "cef610e3-b3f4-40e2-91ed-b681b969c157",
+            "varname": "nx_centreon_office365_status_CriticalStatus",
+            "caption": "[NX] Centreon Office365 Status CriticalStatus",
+            "description": "Define the conditions to match for the status to be CRITICAL (default: '%{status} !~ /serviceOperational|serviceRestored/i'). You can use the following variables: %{service_name}, %{status}, %{classification}",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Office365 Management API"
+        },
+        "4049": {
+            "uuid": "7012124b-de15-4c7b-8a11-edc6ee33fd30",
+            "varname": "nx_centreon_office365_status_ExcludeClassification",
+            "caption": "[NX] Centreon Office365 Status Exclude Classification",
+            "description": "Exclude by classification (can be a regexp).",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Office365 Management API"
+        },
+        "3614": {
+            "uuid": "06a36287-b86b-40f6-8f0c-b92fbb3ba5a0",
+            "varname": "nx_centreon_office365_status_ExcludeResolved",
+            "caption": "[NX] Centreon Office365 Status ExcludeResolved",
+            "description": "Exclude resolved issues from report (default: 1). Set to 0 to include resolved issues.",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Office365 Management API"
+        },
+        "4048": {
+            "uuid": "39fe196c-510d-4c7a-800a-052123a7392a",
+            "varname": "nx_centreon_office365_status_ExcludeServiceName",
+            "caption": "[NX] Centreon Office365 Status Exclude Service Name",
+            "description": "Exclude by service name (can be a regexp).",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Office365 Management API"
+        },
+        "4052": {
+            "uuid": "1a2f79cd-8640-4b5f-bdae-ade269af8664",
+            "varname": "nx_centreon_office365_status_IncludeClassification",
+            "caption": "[NX] Centreon Office365 Status Include Classification",
+            "description": "Filter by classification (can be a regexp).",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Office365 Management API"
+        },
+        "4045": {
+            "uuid": "096cbd59-95f5-43f4-8950-6851710afbfe",
+            "varname": "nx_centreon_office365_status_IncludeServiceName",
+            "caption": "[NX] Centreon Office365 Status Include Service Name",
+            "description": "Filter by service name (can be a regexp).",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Office365 Management API"
+        },
+        "3613": {
+            "uuid": "3b72a44a-bcf0-43db-a152-be9afc79f5cc",
+            "varname": "nx_centreon_office365_status_WarningStatus",
+            "caption": "[NX] Centreon Office365 Status WarningStatus",
+            "description": "Define the conditions to match for the status to be WARNING. You can use the following variables: %{service_name}, %{status}, %{classification}",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Office365 Management API"
+        },
+        "3616": {
+            "uuid": "288fb385-4f7a-44f8-92f8-62dbcf84c284",
+            "varname": "nx_centreon_office365_subscriptions_CriticalStatus",
+            "caption": "[NX] Centreon Office365 Subscriptions CriticalStatus",
+            "description": "Define the conditions to match for the status to be CRITICAL. You can use the following variables: %{capabilityStatus}, %{skuPartNumber}",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Office365 Management API"
+        },
+        "3617": {
+            "uuid": "9b779875-9a59-4572-ab4b-3c2f4db16fa2",
+            "varname": "nx_centreon_office365_subscriptions_WarningStatus",
+            "caption": "[NX] Centreon Office365 Subscriptions WarningStatus",
+            "description": "Define the conditions to match for the status to be WARNING (default: '%{status} =~ /warning/i'). You can use the following variables: %{capabilityStatus}, %{skuPartNumber}",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Office365 Management API"
+        },
+        "4042": {
+            "uuid": "b2772039-e61e-479a-b583-c3c261e313bb",
+            "varname": "nx_centreon_office365_subscriptions_filter_sku",
+            "caption": "[NX] Centreon Office365 Subscriptions Filter SKU",
+            "description": "Filter subscriptions by SKU part number (can be a regexp).",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin Office365 Management API"
+        }
+    },
+    "DatafieldCategory": {
+        "[NX] Centreon plugin Office365 Management API": {
+            "category_name": "[NX] Centreon plugin Office365 Management API",
+            "description": "Centreon Plugin Office365 Management API",
+            "originalId": "103"
+        }
+    }
+}

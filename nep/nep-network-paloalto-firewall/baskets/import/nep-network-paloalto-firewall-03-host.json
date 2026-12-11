@@ -1,0 +1,14 @@
+{
+    "HostTemplate": {
+        "nx-ht-network-firewall-ssh": {
+            "fields": [],
+            "imports": [
+                "nx-ht-network-firewall",
+                "nx-ht-ssh"
+            ],
+            "object_name": "nx-ht-network-firewall-ssh",
+            "object_type": "template",
+            "uuid": "17eb2f22-bdf8-444d-b17a-10e6a22931be"
+        }
+    }
+}

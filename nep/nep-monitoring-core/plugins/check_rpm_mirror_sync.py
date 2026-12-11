@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import re
+import sys
 
 import requests
 from bs4 import BeautifulSoup
@@ -36,13 +37,13 @@ def https_request_wrapper(repo_data):
             logging.error(
                 f"[-] Request failed - status code: {response.status_code} - endpoint {repo_data} "
             )
-            exit(2)
+            sys.exit(2)
     except requests.exceptions.SSLError:
         logging.error("[-] SSL verification failed")
-        exit(2)
+        sys.exit(2)
     except requests.exceptions.ConnectionError as e:
         logging.error(f"[-] Can't reach the endpoint {e.args[0].pool.host}")
-        exit(2)
+        sys.exit(2)
     return response.content
 
 
@@ -58,14 +59,14 @@ def get_repodata(base_url):
     )
     if len(set(primary_occurrences)) != 1:
         logging.error(f"Primary files are duplicated on {repodata_url}")
-        exit(2)
+        sys.exit(2)
 
     filelists_occurrences = re.findall(
         r"[a-zA-Z0-9_.-]*filelists\.xml\.gz", repodata_content
     )
     if len(set(primary_occurrences)) != 1:
         logging.error(f"Filelists are duplicated on {repodata_url}")
-        exit(2)
+        sys.exit(2)
 
     primary_url = repodata_url + primary_occurrences[0]
     filelists_url = repodata_url + filelists_occurrences[0]
@@ -127,7 +128,7 @@ def get_repository_list(base_url):
 def get_mirror_url(config_file_path="/etc/neteye-rpm-mirror"):
     if not os.path.isfile(config_file_path):
         logging.error("[-] Missing mirror configuration file")
-        exit(2)
+        sys.exit(2)
 
     with open(config_file_path) as f:
         json_data = json.loads(f.read())
@@ -135,7 +136,7 @@ def get_mirror_url(config_file_path="/etc/neteye-rpm-mirror"):
             logging.error(
                 "[-] Mirror configuration file is missing 'rpm_mirror_host' parameter"
             )
-            exit(2)
+            sys.exit(2)
         url = f"https://{json_data['rpm_mirror_host']}:8443/pulp/content/rhel8/"
     return url
 
@@ -250,7 +251,7 @@ if __name__ == "__main__":
             logging.error(
                 f"[-] Cannot find the neteye version in the repository name: {repo}"
             )
-            exit(2)
+            sys.exit(2)
 
         # Skips if the neteye version it's not expected to be on the mirror
         if neteye_repo_version[0] not in exposed_repos:
@@ -263,8 +264,8 @@ if __name__ == "__main__":
             logging.error(
                 f"This error occurred while comparing the following repos: {repo}"
             )
-            exit(2)
+            sys.exit(2)
         logging.info(f"Metadata comparison test passed - {repo}")
 
     logging.info("[+] All test passed")
-exit(0)
+sys.exit(0)
