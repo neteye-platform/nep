@@ -1411,6 +1411,95 @@
             "object_name": "nx-st-agent-linux-timesync-sources",
             "object_type": "template",
             "uuid": "46a64a29-d3b1-4835-a1ff-88ca45b9b270"
+        },
+        "nx-st-agent-linux-var-saturation": {
+            "fields": [
+                {
+                    "datafield_id": 10770,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 10771,
+                    "is_required": "n",
+                    "var_filter": null
+                }
+            ],
+            "imports": [
+                "nx-st-agent-linux"
+            ],
+            "notes": "Prevents /var from filling up: ABRT reports, Postfix queue, local mailboxes, cron jobs whose output is mailed. Run as root through sudo. Manual: /neteye/shared/monitoring/plugins/check_var_<name>.py --help",
+            "object_name": "nx-st-agent-linux-var-saturation",
+            "object_type": "template",
+            "uuid": "f5dc0338-b6ed-4195-a1be-c83071123f89"
+        },
+        "nx-st-agent-linux-var-abrt-count": {
+            "check_command": "nx-c-check-var-abrt",
+            "fields": [],
+            "imports": [
+                "nx-st-agent-linux-var-saturation"
+            ],
+            "object_name": "nx-st-agent-linux-var-abrt-count",
+            "object_type": "template",
+            "uuid": "566bb3ae-d540-4ec3-930c-05ea58773c2f",
+            "vars": {
+                "nx_var_saturation_mode": "count"
+            }
+        },
+        "nx-st-agent-linux-var-abrt-size": {
+            "check_command": "nx-c-check-var-abrt",
+            "fields": [],
+            "imports": [
+                "nx-st-agent-linux-var-saturation"
+            ],
+            "object_name": "nx-st-agent-linux-var-abrt-size",
+            "object_type": "template",
+            "uuid": "8ffcdf18-7b0f-4d1b-aa40-db36daeaf93d",
+            "vars": {
+                "nx_var_saturation_mode": "size"
+            }
+        },
+        "nx-st-agent-linux-var-postfix-queue": {
+            "check_command": "nx-c-check-var-mail",
+            "fields": [],
+            "imports": [
+                "nx-st-agent-linux-var-saturation"
+            ],
+            "object_name": "nx-st-agent-linux-var-postfix-queue",
+            "object_type": "template",
+            "uuid": "53277417-21d0-4f8c-b20b-85b7129a690d",
+            "vars": {
+                "nx_var_saturation_mode": "postfix-queue"
+            }
+        },
+        "nx-st-agent-linux-var-mailbox": {
+            "check_command": "nx-c-check-var-mail",
+            "fields": [
+                {
+                    "datafield_id": 10772,
+                    "is_required": "n",
+                    "var_filter": null
+                }
+            ],
+            "imports": [
+                "nx-st-agent-linux-var-saturation"
+            ],
+            "object_name": "nx-st-agent-linux-var-mailbox",
+            "object_type": "template",
+            "uuid": "abb9dbed-3179-489f-bd4a-4fa18b59313e",
+            "vars": {
+                "nx_var_saturation_mode": "mailbox"
+            }
+        },
+        "nx-st-agent-linux-var-cron-jobs": {
+            "check_command": "nx-c-check-var-cron",
+            "fields": [],
+            "imports": [
+                "nx-st-agent-linux-var-saturation"
+            ],
+            "object_name": "nx-st-agent-linux-var-cron-jobs",
+            "object_type": "template",
+            "uuid": "fd0d12d0-ff40-4efd-b605-6d644fbc1f42"
         }
     },
     "Datafield": {
@@ -1955,6 +2044,38 @@
                 "behavior": "strict",
                 "data_type": "string",
                 "datalist": "[NX] Linux Timesync Daemons List"
+            },
+            "category": null
+        },
+        "10770": {
+            "uuid": "19b59f4b-fb33-4d96-b8e9-6d8ff34df612",
+            "varname": "nx_var_saturation_warning",
+            "caption": "[NX] /var saturation WARNING threshold",
+            "description": "Leave empty to use the default of the check (see the plugin --help)",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeNumber",
+            "format": null,
+            "settings": {},
+            "category": null
+        },
+        "10771": {
+            "uuid": "61c26eb9-aea0-4673-8e05-312a73617066",
+            "varname": "nx_var_saturation_critical",
+            "caption": "[NX] /var saturation CRITICAL threshold",
+            "description": "Leave empty to use the default of the check (see the plugin --help)",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeNumber",
+            "format": null,
+            "settings": {},
+            "category": null
+        },
+        "10772": {
+            "uuid": "8fe366bb-b051-4f94-a841-7bccb4a6257b",
+            "varname": "nx_var_saturation_user",
+            "caption": "[NX] /var saturation mailbox user",
+            "description": "Owner of the local mailbox to check (default: nobody)",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
             },
             "category": null
         }
