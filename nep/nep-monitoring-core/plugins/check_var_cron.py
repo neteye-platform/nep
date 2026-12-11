@@ -513,9 +513,10 @@ def shell_tokenize(s):
 
 class _ShellParser:
     """Recursive descent parser for the shell grammar used by cron jobs and
-    scripts. Produces ("list", [...]), ("pipeline", [(cmd, op)]),
-    ("group", list, redirections), ("funcdef", name, body) and
-    ("simple", words, redirections, line)."""
+    scripts. Produces ("list", [...]), ("pipeline", [(cmd, op)]) and the
+    command nodes, all with 4 fields so that parse_command() always returns
+    the same shape: ("group", list, redirections, line),
+    ("funcdef", name, body, line) and ("simple", words, redirections, line)."""
 
     def __init__(self, tokens):
         self.tokens = tokens
@@ -631,12 +632,12 @@ class _ShellParser:
             if self.take() is None:
                 raise ShellParseError("missing '{}'".format(word))
 
-    def parse_function(self, name):
+    def parse_function(self, name, line):
         self.skip_newlines()
         body = self.parse_command()
         if body[0] != "group":
             raise self.unexpected()
-        return ("funcdef", name, body)
+        return ("funcdef", name, body, line)
 
     def parse_command(self):
         tok = self.peek()
@@ -646,7 +647,7 @@ class _ShellParser:
             self.take()
             body = self.parse_list(end_ops=(")",))
             self.expect_op(")")
-            return ("group", body, self.parse_redirections())
+            return ("group", body, self.parse_redirections(), tok.line)
         if tok.kind == "OP":
             raise self.unexpected()
         if tok.kind == "W":
@@ -655,7 +656,7 @@ class _ShellParser:
                 self.take()
                 body = self.parse_list(end_words=("}",))
                 self.expect_word("}")
-                return ("group", body, self.parse_redirections())
+                return ("group", body, self.parse_redirections(), tok.line)
             if word == "if":
                 self.take()
                 parts = [self.parse_list(end_words=("then",))]
@@ -670,21 +671,26 @@ class _ShellParser:
                     self.take()
                     parts.append(self.parse_list(end_words=("fi",)))
                 self.expect_word("fi")
-                return ("group", ("list", parts), self.parse_redirections())
+                return ("group", ("list", parts), self.parse_redirections(), tok.line)
             if word in ("while", "until"):
                 self.take()
                 condition = self.parse_list(end_words=("do",))
                 self.expect_word("do")
                 body = self.parse_list(end_words=("done",))
                 self.expect_word("done")
-                return ("group", ("list", [condition, body]), self.parse_redirections())
+                return (
+                    "group",
+                    ("list", [condition, body]),
+                    self.parse_redirections(),
+                    tok.line,
+                )
             if word in ("for", "select"):
                 self.take()
                 self.skip_until_word("do")  # header: variable and word list
                 self.take()
                 body = self.parse_list(end_words=("done",))
                 self.expect_word("done")
-                return ("group", body, self.parse_redirections())
+                return ("group", body, self.parse_redirections(), tok.line)
             if word == "case":
                 self.take()
                 self.skip_until_word("in")
@@ -706,7 +712,7 @@ class _ShellParser:
                     if self.at_op(";;", ";&", ";;&"):
                         self.take()
                 self.take()
-                return ("group", ("list", parts), self.parse_redirections())
+                return ("group", ("list", parts), self.parse_redirections(), tok.line)
             if word == "[[":
                 self.skip_until_word("]]")
                 self.take()
@@ -719,7 +725,7 @@ class _ShellParser:
                 if self.at_op("("):
                     self.take()
                     self.expect_op(")")
-                return self.parse_function(name.value)
+                return self.parse_function(name.value, tok.line)
             nxt, nxt2 = self.peek(1), self.peek(2)
             if (
                 nxt is not None
@@ -730,7 +736,7 @@ class _ShellParser:
                 self.take()
                 self.take()
                 self.take()
-                return self.parse_function(word)
+                return self.parse_function(word, tok.line)
             if word == "coproc":
                 raise ShellUnsupported("coproc", tok.line)
             if word in SHELL_RESERVED_CLOSERS:
