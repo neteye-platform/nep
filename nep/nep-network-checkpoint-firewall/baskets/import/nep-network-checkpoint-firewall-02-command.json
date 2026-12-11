@@ -1,1 +1,212 @@
-{}
+{
+    "Command": {
+        "nx-c-centreon-checkpoint-connections": {
+            "arguments": {
+                "--critical": "$nx_centreon_checkpoint_connections_critical$",
+                "--mode": "connections",
+                "--units": "$nx_centreon_checkpoint_connections_units$",
+                "--warning": "$nx_centreon_checkpoint_connections_warning$"
+            },
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-checkpoint"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-centreon-checkpoint-connections",
+            "object_type": "object",
+            "uuid": "b0d4e886-94eb-46df-acc7-6104096e97fe"
+        },
+        "nx-c-centreon-checkpoint-cpu": {
+            "arguments": {
+                "--critical-core": "$nx_centreon_checkpoint_cpu_critical_core$",
+                "--mode": "cpu",
+                "--warning-core": "$nx_centreon_checkpoint_cpu_warning_core$"
+            },
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-checkpoint"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-centreon-checkpoint-cpu",
+            "object_type": "object",
+            "uuid": "92873c75-a5b6-4855-b2bd-fa9e9bef25be"
+        },
+        "nx-c-centreon-checkpoint-disk": {
+            "arguments": {
+                "--critical-usage-prct": "$nx_centreon_checkpoint_disk_critical_pct$",
+                "--filter-name": "$nx_centreon_checkpoint_disk_filter_name$",
+                "--mode": "disk",
+                "--warning-usage-prct": "$nx_centreon_checkpoint_disk_warning_pct$"
+            },
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-checkpoint"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-centreon-checkpoint-disk",
+            "object_type": "object",
+            "uuid": "ec718a37-3360-4b5f-a105-a07be76b72e6"
+        },
+        "nx-c-centreon-checkpoint-hardware": {
+            "arguments": {
+                "--component": {
+                    "description": "Which component to check. Can be: 'psu', 'fan', 'temperature', 'voltage', 'raiddisk'",
+                    "value": "$nx_centreon_checkpoint_hardware_component$"
+                },
+                "--filter": "$nx_centreon_checkpoint_hardware_filter$",
+                "--mode": "hardware"
+            },
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-checkpoint"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-centreon-checkpoint-hardware",
+            "object_type": "object",
+            "uuid": "38610873-f539-4a0c-baa1-5944317ac296"
+        },
+        "nx-c-centreon-checkpoint-interfaces": {
+            "arguments": {
+                "--add-status": {
+                    "order": "6"
+                },
+                "--add-traffic": {
+                    "order": "5"
+                },
+                "--filter-status": {
+                    "value": "$nx_centreon_checkpoint_interfaces_filter_status$",
+                    "order": "3"
+                },
+                "--interface": {
+                    "value": "$nx_centreon_checkpoint_interfaces$",
+                    "order": "2"
+                },
+                "--mode": {
+                    "value": "interfaces",
+                    "order": "1"
+                },
+                "--name": {
+                    "description": "With this option, the interfaces will be filtered by name (given in option --interface) instead of OID index. The name matching mode supports regular expressions.",
+                    "set_if": "$nx_centreon_checkpoint_interfaces_name$",
+                    "set_if_format": "string",
+                    "order": "4"
+                }
+            },
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-checkpoint",
+                "nx-ct-centreon-plugin-retention"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-centreon-checkpoint-interfaces",
+            "object_type": "object",
+            "uuid": "fcc59606-32ae-4622-93ff-a358ee632da6"
+        },
+        "nx-c-centreon-checkpoint-memory": {
+            "arguments": {
+                "--critical-memory": "$nx_centreon_checkpoint_memory_critical$",
+                "--mode": "memory",
+                "--warning-memory": "$nx_centreon_checkpoint_memory_warning$"
+            },
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-checkpoint",
+                "nx-ct-centreon-plugin-retention"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-centreon-checkpoint-memory",
+            "object_type": "object",
+            "uuid": "0fa57f75-c9f5-4992-ad52-ed47211f74f5"
+        },
+        "nx-c-centreon-checkpoint-vpn-status": {
+            "arguments": {
+                "--critical-status": "$nx_centreon_checkpoint_vpn_critical_status$",
+                "--filter-name": "$nx_centreon_checkpoint_vpn_filter_name$",
+                "--mode": "vpn-status",
+                "--warning-status": "$nx_centreon_checkpoint_vpn_warning_status$"
+            },
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-checkpoint"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-centreon-checkpoint-vpn-status",
+            "object_type": "object",
+            "uuid": "da9c6348-8c02-4163-8c51-f3b94f948b26"
+        },
+        "nx-c-centreon-checkpoint-vsx": {
+            "arguments": {
+                "--mode": "vsx"
+            },
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-checkpoint",
+                "nx-ct-centreon-plugin-retention"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-centreon-checkpoint-vsx",
+            "object_type": "object",
+            "uuid": "826f79bc-00f0-4dd7-a729-7daec2cf6734"
+        },
+        "nx-c-centreon-checkpoint-uptime": {
+            "arguments": {
+                "--add-sysdesc": {},
+                "--critical-uptime": "$nx_centreon_checkpoint_uptime_critical$",
+                "--mode": "uptime",
+                "--warning-uptime": "$nx_centreon_checkpoint_uptime_warning$"
+            },
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-checkpoint"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-centreon-checkpoint-uptime",
+            "object_type": "object",
+            "uuid": "e338c0b5-d58d-4915-85ae-261c8bf52e1c"
+        },
+        "nx-c-centreon-checkpoint-HAstate": {
+            "arguments": {
+                "--critical-status": {
+                    "description": "Trigger critical on %{role} or %{hastate} values (default: '%{hastate} !~ /(UP|working)/').",
+                    "value": "$nx_centreon_checkpoint_ha_critical_status$"
+                },
+                "--mode": "hastate",
+                "--no-ha-status": {
+                    "description": "Status to return when HA not running or not installed (default: 'UNKNOWN').",
+                    "skip_key": true,
+                    "value": "$nx_centreon_checkpoint_ha_nostatus$"
+                },
+                "--warning-status": {
+                    "description": "Trigger warning on %{role} or %{hastate} values. Example: --warning-status '%{role} !~ /master/' will warn when failover occurs.",
+                    "value": "$nx_centreon_checkpoint_ha_warning_status$"
+                }
+            },
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-checkpoint"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-centreon-checkpoint-HAstate",
+            "object_type": "object",
+            "uuid": "aa44358d-de45-4b39-ba8f-99b3224aac5b"
+        }
+    },
+    "CommandTemplate": {
+        "nx-ct-centreon-checkpoint": {
+            "arguments": {
+                "--verbose": {
+                    "description": "Display extended status information (long output)."
+                }
+            },
+            "command": "/usr/lib/centreon/plugins/centreon_checkpoint.pl",
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-plugin-snmp"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-ct-centreon-checkpoint",
+            "object_type": "template",
+            "uuid": "6d12d6ea-2be1-491f-b77d-fc99291830c5"
+        }
+    }
+}
