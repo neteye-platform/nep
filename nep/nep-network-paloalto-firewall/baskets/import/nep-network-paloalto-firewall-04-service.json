@@ -1,98 +1,5 @@
 {
     "ServiceTemplate": {
-        "nx-st-agentless-ssh-centreon-paloalto": {
-            "action_url": null,
-            "apply_for": null,
-            "assign_filter": null,
-            "check_command": "nx-c-cetreon-paloalto_ssh",
-            "check_interval": null,
-            "check_period": null,
-            "check_timeout": null,
-            "command_endpoint": null,
-            "disabled": false,
-            "display_name": null,
-            "enable_active_checks": null,
-            "enable_event_handler": null,
-            "enable_flapping": null,
-            "enable_notifications": null,
-            "enable_passive_checks": null,
-            "enable_perfdata": null,
-            "event_command": null,
-            "fields": [
-                {
-                    "datafield_id": 258,
-                    "is_required": "n",
-                    "var_filter": null
-                },
-                {
-                    "datafield_id": 259,
-                    "is_required": "n",
-                    "var_filter": null
-                },
-                {
-                    "datafield_id": 260,
-                    "is_required": "n",
-                    "var_filter": null
-                },
-                {
-                    "datafield_id": 256,
-                    "is_required": "n",
-                    "var_filter": null
-                },
-                {
-                    "datafield_id": 261,
-                    "is_required": "n",
-                    "var_filter": null
-                },
-                {
-                    "datafield_id": 262,
-                    "is_required": "n",
-                    "var_filter": null
-                },
-                {
-                    "datafield_id": 263,
-                    "is_required": "n",
-                    "var_filter": null
-                },
-                {
-                    "datafield_id": 264,
-                    "is_required": "n",
-                    "var_filter": null
-                },
-                {
-                    "datafield_id": 265,
-                    "is_required": "n",
-                    "var_filter": null
-                }
-            ],
-            "flapping_threshold_high": null,
-            "flapping_threshold_low": null,
-            "groups": [],
-            "host": null,
-            "icon_image": null,
-            "icon_image_alt": null,
-            "imports": [
-                "nx-st-agentless-ssh-centreon"
-            ],
-            "max_check_attempts": null,
-            "notes": null,
-            "notes_url": null,
-            "object_name": "nx-st-agentless-ssh-centreon-paloalto",
-            "object_type": "template",
-            "retry_interval": null,
-            "service_set": null,
-            "template_choice": null,
-            "use_agent": null,
-            "use_var_overrides": null,
-            "vars": {
-                "nx_ssh_backend": "libssh",
-                "nx_ssh_password": "MY_PASSWORD",
-                "nx_ssh_user": "MY_USERNAME"
-            },
-            "volatile": null,
-            "zone": null
-        },
-
         "nx-st-agentless-snmp-centreon-paloalto-cluster-status": {
             "check_command": "nx-c-centreon-paloalto-cluster-status",
             "fields": [
@@ -313,109 +220,71 @@
             "object_name": "nx-st-agentless-snmp-centreon-paloalto",
             "object_type": "template",
             "uuid": "10622988-e913-4c8a-a1a6-7e8b73b8fb87"
+        },
+        "nx-st-agentless-ssh-centreon-paloalto": {
+            "check_command": "nx-c-centreon-paloalto-ssh",
+            "fields": [
+                {
+                    "datafield_id": 1756,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1757,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1758,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1759,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1760,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1753,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1754,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1755,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1752,
+                    "is_required": "n",
+                    "var_filter": null
+                }
+            ],
+            "imports": [
+                "nx-st-agentless-ssh-centreon"
+            ],
+            "object_name": "nx-st-agentless-ssh-centreon-paloalto",
+            "object_type": "template",
+            "uuid": "34c4a4c4-821b-47bb-8403-b69ba95d5309",
+            "vars": {
+                "nx_ssh_backend": "libssh",
+                "nx_ssh_password": "MY_PASSWORD",
+                "nx_ssh_user": "MY_USERNAME"
+            }
         }
     },
 
-    "Datafield": {
-        "258": {
-            "category_id": null,
-            "varname": "paloalto_ssh_ipsec_tunnels_critical_status",
-            "caption": "[NX] Centreon PaloAlto ssh ipsec tunnels critical status",
-            "description": null,
-            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
-            "format": null,
-            "originalId": "258",
-            "settings": {}
-        },
-        "259": {
-            "category_id": null,
-            "varname": "paloalto_ssh_ipsec_tunnels_filter_name",
-            "caption": "[NX Centreon PaloAlto ssh ipsec tunnels filter name",
-            "description": "Filter tunnels by name (can be a regex)",
-            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
-            "format": null,
-            "originalId": "259",
-            "settings": {}
-        },
-        "260": {
-            "category_id": null,
-            "varname": "paloalto_ssh_ipsec_tunnels_warning_status",
-            "caption": "[NX] Centreon PaloAlto ssh ipsec tunnels warning status",
-            "description": null,
-            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
-            "format": null,
-            "originalId": "260",
-            "settings": {}
-        },
-        "256": {
-            "category_id": null,
-            "varname": "paloalto_ssh_mode_list",
-            "caption": "[NX] Centreon PaloAlto Mode List",
-            "description": null,
-            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeDatalist",
-            "format": null,
-            "originalId": "256",
-            "settings": {
-                "behavior": "strict",
-                "data_type": "string",
-                "datalist": "[NX] Centreon PaloAlto Mode List"
-            }
-        },
-        "261": {
-            "category_id": null,
-            "varname": "nx_ssh_backend",
-            "caption": "[NX[ Centreon ssh backend",
-            "description": "Set the backend used (Default: 'sshcli') Can be: sshcli, plink, libssh",
-            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeDatalist",
-            "format": null,
-            "originalId": "261",
-            "settings": {
-                "behavior": "strict",
-                "data_type": "string",
-                "datalist": "[NX] SSH Backend List"
-            }
-        },
-        "262": {
-            "category_id": null,
-            "varname": "nx_ssh_password",
-            "caption": "[NX] Centreon ssh password",
-            "description": "Login with specified password. Cannot be used with sshcli backend",
-            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
-            "format": null,
-            "originalId": "262",
-            "settings": {}
-        },
-        "263": {
-            "category_id": null,
-            "varname": "nx_ssh_port",
-            "caption": "[NX] Centreon ssh port",
-            "description": "Connect to specific port",
-            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
-            "format": null,
-            "originalId": "263",
-            "settings": {}
-        },
-        "264": {
-            "category_id": null,
-            "varname": "nx_ssh_priv_key",
-            "caption": "[NX] Centreon ssh priv key",
-            "description": "Private key file for user authentication",
-            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
-            "format": null,
-            "originalId": "264",
-            "settings": {}
-        },
-        "265": {
-            "category_id": null,
-            "varname": "nx_ssh_user",
-            "caption": "[NX] Centreon ssh username",
-            "description": "Connect with specific username",
-            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
-            "format": null,
-            "originalId": "265",
-            "settings": {}
-        },
-
+  "Datafield": {
         "3226": {
             "uuid": "d311828c-7acd-4bdd-80a4-27a5d988ddde",
             "varname": "nx_centreon_paloalto_cluster_threshold_overload",
@@ -705,6 +574,106 @@
                 "visibility": "visible"
             },
             "category": "[NX] Centreon plugin PaloAlto"
+        },
+        "1756": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006dc",
+            "varname": "nx_ssh_backend",
+            "caption": "[NX[ Centreon ssh backend",
+            "description": "Set the backend used (Default: 'sshcli') Can be: sshcli, plink, libssh",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeDatalist",
+            "format": null,
+            "settings": {
+                "behavior": "strict",
+                "data_type": "string",
+                "datalist": "[NX] SSH Backend List"
+            },
+            "category": null
+        },
+        "1757": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006dd",
+            "varname": "nx_ssh_password",
+            "caption": "[NX] Centreon ssh password",
+            "description": "Login with specified password. Cannot be used with sshcli backend",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {},
+            "category": null
+        },
+        "1758": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006de",
+            "varname": "nx_ssh_port",
+            "caption": "[NX] Centreon ssh port",
+            "description": "Connect to specific port",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {},
+            "category": null
+        },
+        "1759": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006df",
+            "varname": "nx_ssh_priv_key",
+            "caption": "[NX] Centreon ssh priv key",
+            "description": "Private key file for user authentication",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {},
+            "category": null
+        },
+        "1760": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006e0",
+            "varname": "nx_ssh_user",
+            "caption": "[NX] Centreon ssh username",
+            "description": "Connect with specific username",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {},
+            "category": null
+        },
+        "1753": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006d9",
+            "varname": "paloalto_ssh_ipsec_tunnels_critical_status",
+            "caption": "[NX] Centreon PaloAlto ssh ipsec tunnels critical status",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {},
+            "category": null
+        },
+        "1754": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006da",
+            "varname": "paloalto_ssh_ipsec_tunnels_filter_name",
+            "caption": "[NX Centreon PaloAlto ssh ipsec tunnels filter name",
+            "description": "Filter tunnels by name (can be a regex)",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto SSH"
+        },
+        "1755": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006db",
+            "varname": "paloalto_ssh_ipsec_tunnels_warning_status",
+            "caption": "[NX] Centreon PaloAlto ssh ipsec tunnels warning status",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {},
+            "category": null
+        },
+        "1752": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006d8",
+            "varname": "paloalto_ssh_mode_list",
+            "caption": "[NX] Centreon PaloAlto Mode List",
+            "description": null,
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeDatalist",
+            "format": null,
+            "settings": {
+                "behavior": "strict",
+                "data_type": "string",
+                "datalist": "[NX] Centreon PaloAlto Mode List"
+            },
+            "category": "[NX] Centreon plugin PaloAlto SSH"
         }
     },
     "DatafieldCategory": {
@@ -712,6 +681,11 @@
             "category_name": "[NX] Centreon plugin PaloAlto",
             "description": "Centreon plugin PaloAlto",
             "originalId": "83"
+        },
+        "[NX] Centreon plugin PaloAlto SSH": {
+            "category_name": "[NX] Centreon plugin PaloAlto SSH",
+            "description": "Centreon plugin PaloAlto SSH",
+            "originalId": "121"
         }
     }
 }

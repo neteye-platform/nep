@@ -1,38 +1,5 @@
 {
     "Command": {
-        "nx-c-cetreon-paloalto_ssh": {
-            "arguments": {
-                "--critical-status": {
-                    "value": "$paloalto_ssh_ipsec_tunnels_critical_status$"
-                },
-                "--filter-name": {
-                    "description": "Filter tunnels by name (can be a regex)",
-                    "value": "$paloalto_ssh_ipsec_tunnels_filter_name$"
-                },
-                "--mode": {
-                    "description": "Choose a mode",
-                    "value": "$paloalto_ssh_mode_list$"
-                },
-                "--warning-status": {
-                    "value": "$paloalto_ssh_ipsec_tunnels_warning_status$"
-                },
-                "--verbose": {}
-            },
-            "command": "\/usr\/lib\/centreon\/plugins\/centreon_paloalto_ssh.pl",
-            "disabled": false,
-            "fields": [],
-            "imports": [
-                "nx-ct-centreon-plugin-ssh",
-                "nx-ct-centreon-plugin-retention"
-            ],
-            "is_string": null,
-            "methods_execute": "PluginCheck",
-            "object_name": "nx-c-cetreon-paloalto_ssh",
-            "object_type": "object",
-            "timeout": null,
-            "vars": {},
-            "zone": null
-        },
         "nx-c-centreon-paloalto-signatures": {
             "arguments": {
                 "--critical-av-update": {
@@ -233,6 +200,30 @@
             "object_name": "nx-c-centreon-paloalto-sessions",
             "object_type": "object",
             "uuid": "56eba39d-8000-46b7-a265-874d8e0e688e"
+        },
+        "nx-c-centreon-paloalto-ssh": {
+            "arguments": {
+                "--critical-status": "$paloalto_ssh_ipsec_tunnels_critical_status$",
+                "--filter-name": {
+                    "description": "Filter tunnels by name (can be a regex)",
+                    "value": "$paloalto_ssh_ipsec_tunnels_filter_name$"
+                },
+                "--mode": {
+                    "description": "Choose a mode",
+                    "value": "$paloalto_ssh_mode_list$"
+                },
+                "--verbose": {},
+                "--warning-status": "$paloalto_ssh_ipsec_tunnels_warning_status$"
+            },
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-paloalto-ssh",
+                "nx-ct-centreon-plugin-retention"
+            ],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-centreon-paloalto-ssh",
+            "object_type": "object",
+            "uuid": "192d8459-0f58-4307-8c9c-0956245b0c52"
         }
     },
     "CommandTemplate": {
@@ -250,6 +241,21 @@
             "object_name": "nx-ct-centreon-paloalto",
             "object_type": "template",
             "uuid": "ff48c0e6-0393-43cc-88e6-bee7777c3744"
+        },
+        "nx-ct-centreon-paloalto-ssh": {
+            "arguments": {
+                "--verbose": {
+                    "description": "Display extended status information (long output)."
+                }
+            },
+            "command": "/usr/lib/centreon/plugins/centreon_paloalto_ssh.pl",
+            "fields": [],
+            "imports": [
+                "nx-ct-centreon-plugin-ssh"
+            ],
+            "object_name": "nx-ct-centreon-paloalto-ssh",
+            "object_type": "template",
+            "uuid": "2d85b3e0-4c74-4162-94a2-67178ad563b5"
         }
     }
 }
