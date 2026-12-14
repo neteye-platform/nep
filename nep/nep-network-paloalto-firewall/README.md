@@ -109,8 +109,8 @@ The Package contains the following Director Objects.
 | Director Service Set | nx-ss-network-firewall-paloalto | No | baskets/import/nep-network-paloalto-firewall-05-serviceset.json |
 | Director Service Set | nx-ss-paloalto-firewall-by-ssh | No | baskets/import/nep-network-paloalto-firewall-05-serviceset.json |
 
-The Service Templates come with 33 Director Data Fields: 24 in the category
-`[NX] Centreon plugin PaloAlto` (SNMP thresholds and filters) and 9 in the
+The Service Templates come with 34 Director Data Fields: 24 in the category
+`[NX] Centreon plugin PaloAlto` (SNMP thresholds and filters) and 10 in the
 category `[NX] Centreon plugin PaloAlto SSH` (SSH connection and mode
 settings). They are described in [Custom variables](#custom-variables).
 
@@ -218,7 +218,7 @@ variable `paloalto_ssh_mode_list`, whose values come from the Data List
 
 | Icinga Command | Plugin mode | Main arguments |
 | --- | --- | --- |
-| `nx-c-centreon-paloalto-ssh` | `--mode` from `paloalto_ssh_mode_list` | `--filter-name`, `--warning-status`, `--critical-status` |
+| `nx-c-centreon-paloalto-ssh` | `--mode` from `paloalto_ssh_mode_list` | `--filter-feature`, `--filter-name`, `--warning-status`, `--critical-status` |
 
 #### Custom variables
 
@@ -236,7 +236,7 @@ filters.
 | sessions | `nx_centreon_paloalto_sessions_active_warning`, `nx_centreon_paloalto_sessions_active_critical` |
 | signatures | `nx_centreon_paloalto_signatures_warning_av_update`, `nx_centreon_paloalto_signatures_critical_av_update`, `nx_centreon_paloalto_signatures_warning_threat_update`, `nx_centreon_paloalto_signatures_critical_threat_update`, `nx_centreon_paloalto_signatures_warning_wildfire_update`, `nx_centreon_paloalto_signatures_critical_wildfire_update` |
 | ssh (connection) | `nx_ssh_backend`, `nx_ssh_user`, `nx_ssh_password`, `nx_ssh_priv_key`, `nx_ssh_port` |
-| ssh (mode) | `paloalto_ssh_mode_list`, `paloalto_ssh_ipsec_tunnels_filter_name`, `paloalto_ssh_ipsec_tunnels_warning_status`, `paloalto_ssh_ipsec_tunnels_critical_status` |
+| ssh (mode) | `paloalto_ssh_mode_list`, `paloalto_ssh_ipsec_tunnels_filter_name`, `paloalto_ssh_ipsec_tunnels_warning_status`, `paloalto_ssh_ipsec_tunnels_critical_status`, `paloalto_ssh_licenses_filter_feature` |
 
 #### Notifications
 
