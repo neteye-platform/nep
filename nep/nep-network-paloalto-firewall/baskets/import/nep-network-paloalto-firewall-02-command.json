@@ -204,6 +204,10 @@
         "nx-c-centreon-paloalto-ssh": {
             "arguments": {
                 "--critical-status": "$paloalto_ssh_ipsec_tunnels_critical_status$",
+                "--filter-feature": {
+                    "description": "Filter licenses by feature name (can be a regex)",
+                    "value": "$paloalto_ssh_licenses_filter_feature$"
+                },
                 "--filter-name": {
                     "description": "Filter tunnels by name (can be a regex)",
                     "value": "$paloalto_ssh_ipsec_tunnels_filter_name$"

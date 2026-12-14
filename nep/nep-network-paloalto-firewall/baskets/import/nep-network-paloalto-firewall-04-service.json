@@ -268,6 +268,11 @@
                     "datafield_id": 1752,
                     "is_required": "n",
                     "var_filter": null
+                },
+                {
+                    "datafield_id": 1761,
+                    "is_required": "n",
+                    "var_filter": null
                 }
             ],
             "imports": [
@@ -660,6 +665,18 @@
             "format": null,
             "settings": {},
             "category": null
+        },
+        "1761": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006e1",
+            "varname": "paloalto_ssh_licenses_filter_feature",
+            "caption": "[NX] Centreon PaloAlto ssh licenses filter feature",
+            "description": "Filter licenses by feature name (can be a regex)",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto SSH"
         },
         "1752": {
             "uuid": "87246f58-974b-4a66-9708-c38b000006d8",
