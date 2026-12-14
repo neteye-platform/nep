@@ -203,7 +203,39 @@
         },
         "nx-c-centreon-paloalto-ssh": {
             "arguments": {
+                "--absent-problem": {
+                    "description": "Return an error if a component is not 'present' (default is skipping).",
+                    "value": "$paloalto_ssh_environment_absent_problem$"
+                },
+                "--component": {
+                    "description": "Which component to check (default: '.*'). Can be: 'psu', 'temperature', 'voltage'.",
+                    "value": "$paloalto_ssh_environment_component$"
+                },
+                "--critical": {
+                    "description": "Critical threshold for 'temperature', 'voltage' (syntax: type,regexp,threshold).",
+                    "value": "$paloalto_ssh_environment_critical$"
+                },
+                "--critical-link-status": {
+                    "description": "Define the conditions to match for the status to be CRITICAL (default: '%{status} ne \"up\"'). Special variables: %{status}",
+                    "value": "$paloalto_ssh_ha_critical_link_status$"
+                },
+                "--critical-member-status": {
+                    "description": "Define the conditions to match for the status to be CRITICAL (default: '%{state} ne %{stateLast}'). Special variables: %{state}, %{stateLast}",
+                    "value": "$paloalto_ssh_ha_critical_member_status$"
+                },
                 "--critical-status": "$paloalto_ssh_ipsec_tunnels_critical_status$",
+                "--critical-sync-status": {
+                    "description": "Define the conditions to match for the status to be CRITICAL (default: '%{enabled} eq \"yes\" and %{status} ne \"synchronized\"'). Special variables: %{enabled}, %{status}",
+                    "value": "$paloalto_ssh_ha_critical_sync_status$"
+                },
+                "--filter": {
+                    "description": "Exclude the items given as a comma-separated list (example: temperature).",
+                    "value": "$paloalto_ssh_environment_filter$"
+                },
+                "--filter-counters": {
+                    "description": "Only display some counters (regexp can be used).",
+                    "value": "$paloalto_ssh_system_filter_counters$"
+                },
                 "--filter-feature": {
                     "description": "Filter licenses by feature name (can be a regex)",
                     "value": "$paloalto_ssh_licenses_filter_feature$"
@@ -216,8 +248,48 @@
                     "description": "Choose a mode",
                     "value": "$paloalto_ssh_mode_list$"
                 },
+                "--no-component": {
+                    "description": "Define the expected status if no components are found (default: critical).",
+                    "value": "$paloalto_ssh_environment_no_component$"
+                },
+                "--threshold-overload": {
+                    "description": "Override the status returned by the plugin when the status label matches a regular expression (syntax: section,[instance,]status,regexp).",
+                    "value": "$paloalto_ssh_environment_threshold_overload$"
+                },
+                "--unknown-link-status": {
+                    "description": "Define the conditions to match for the status to be UNKNOWN (default: ''). Special variables: %{status}",
+                    "value": "$paloalto_ssh_ha_unknown_link_status$"
+                },
+                "--unknown-member-status": {
+                    "description": "Define the conditions to match for the status to be UNKNOWN (default: ''). Special variables: %{state}, %{stateLast}",
+                    "value": "$paloalto_ssh_ha_unknown_member_status$"
+                },
+                "--unknown-status": {
+                    "description": "Define the conditions to match for the status to be UNKNOWN (default: ''). Used by the modes interfaces and ipsec.",
+                    "value": "$paloalto_ssh_unknown_status$"
+                },
+                "--unknown-sync-status": {
+                    "description": "Define the conditions to match for the status to be UNKNOWN (default: ''). Special variables: %{enabled}, %{status}",
+                    "value": "$paloalto_ssh_ha_unknown_sync_status$"
+                },
                 "--verbose": {},
-                "--warning-status": "$paloalto_ssh_ipsec_tunnels_warning_status$"
+                "--warning": {
+                    "description": "Warning threshold for 'temperature', 'voltage' (syntax: type,regexp,threshold).",
+                    "value": "$paloalto_ssh_environment_warning$"
+                },
+                "--warning-link-status": {
+                    "description": "Define the conditions to match for the status to be WARNING (default: ''). Special variables: %{status}",
+                    "value": "$paloalto_ssh_ha_warning_link_status$"
+                },
+                "--warning-member-status": {
+                    "description": "Define the conditions to match for the status to be WARNING (default: ''). Special variables: %{state}, %{stateLast}",
+                    "value": "$paloalto_ssh_ha_warning_member_status$"
+                },
+                "--warning-status": "$paloalto_ssh_ipsec_tunnels_warning_status$",
+                "--warning-sync-status": {
+                    "description": "Define the conditions to match for the status to be WARNING (default: ''). Special variables: %{enabled}, %{status}",
+                    "value": "$paloalto_ssh_ha_warning_sync_status$"
+                }
             },
             "fields": [],
             "imports": [
