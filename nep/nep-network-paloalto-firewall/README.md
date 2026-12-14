@@ -109,8 +109,8 @@ The Package contains the following Director Objects.
 | Director Service Set | nx-ss-network-firewall-paloalto | No | baskets/import/nep-network-paloalto-firewall-05-serviceset.json |
 | Director Service Set | nx-ss-paloalto-firewall-by-ssh | No | baskets/import/nep-network-paloalto-firewall-05-serviceset.json |
 
-The Service Templates come with 52 Director Data Fields: 24 in the category
-`[NX] Centreon plugin PaloAlto` (SNMP thresholds and filters) and 28 in the
+The Service Templates come with 53 Director Data Fields: 24 in the category
+`[NX] Centreon plugin PaloAlto` (SNMP thresholds and filters) and 29 in the
 category `[NX] Centreon plugin PaloAlto SSH` (SSH connection and mode
 settings). They are described in [Custom variables](#custom-variables).
 

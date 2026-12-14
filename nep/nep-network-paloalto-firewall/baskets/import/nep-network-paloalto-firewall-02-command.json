@@ -256,6 +256,10 @@
                     "description": "Override the status returned by the plugin when the status label matches a regular expression (syntax: section,[instance,]status,regexp).",
                     "value": "$paloalto_ssh_environment_threshold_overload$"
                 },
+                "--timezone": {
+                    "description": "Timezone options (default: 'GMT').",
+                    "value": "$paloalto_ssh_system_timezone$"
+                },
                 "--unknown-link-status": {
                     "description": "Define the conditions to match for the status to be UNKNOWN (default: ''). Special variables: %{status}",
                     "value": "$paloalto_ssh_ha_unknown_link_status$"
