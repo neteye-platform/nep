@@ -268,6 +268,106 @@
                     "datafield_id": 1752,
                     "is_required": "n",
                     "var_filter": null
+                },
+                {
+                    "datafield_id": 1761,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1762,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1763,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1764,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1765,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1766,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1767,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1768,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1769,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1770,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1771,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1772,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1773,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1774,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1775,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1776,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1777,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1778,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1779,
+                    "is_required": "n",
+                    "var_filter": null
+                },
+                {
+                    "datafield_id": 1780,
+                    "is_required": "n",
+                    "var_filter": null
                 }
             ],
             "imports": [
@@ -660,6 +760,246 @@
             "format": null,
             "settings": {},
             "category": null
+        },
+        "1761": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006e1",
+            "varname": "paloalto_ssh_licenses_filter_feature",
+            "caption": "[NX] Centreon PaloAlto ssh licenses filter feature",
+            "description": "Filter licenses by feature name (can be a regex)",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto SSH"
+        },
+        "1762": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006e2",
+            "varname": "paloalto_ssh_environment_component",
+            "caption": "[NX] Centreon PaloAlto ssh environment component",
+            "description": "Which component to check (default: '.*'). Can be: 'psu', 'temperature', 'voltage'.",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto SSH"
+        },
+        "1763": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006e3",
+            "varname": "paloalto_ssh_environment_filter",
+            "caption": "[NX] Centreon PaloAlto ssh environment filter",
+            "description": "Exclude the items given as a comma-separated list (example: temperature).",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto SSH"
+        },
+        "1764": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006e4",
+            "varname": "paloalto_ssh_environment_absent_problem",
+            "caption": "[NX] Centreon PaloAlto ssh environment absent problem",
+            "description": "Return an error if a component is not 'present' (default is skipping).",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto SSH"
+        },
+        "1765": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006e5",
+            "varname": "paloalto_ssh_environment_no_component",
+            "caption": "[NX] Centreon PaloAlto ssh environment no component",
+            "description": "Define the expected status if no components are found (default: critical).",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto SSH"
+        },
+        "1766": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006e6",
+            "varname": "paloalto_ssh_environment_threshold_overload",
+            "caption": "[NX] Centreon PaloAlto ssh environment threshold overload",
+            "description": "Override the status returned by the plugin when the status label matches a regular expression (syntax: section,[instance,]status,regexp).",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto SSH"
+        },
+        "1767": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006e7",
+            "varname": "paloalto_ssh_environment_warning",
+            "caption": "[NX] Centreon PaloAlto ssh environment warning",
+            "description": "Warning threshold for 'temperature', 'voltage' (syntax: type,regexp,threshold).",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto SSH"
+        },
+        "1768": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006e8",
+            "varname": "paloalto_ssh_environment_critical",
+            "caption": "[NX] Centreon PaloAlto ssh environment critical",
+            "description": "Critical threshold for 'temperature', 'voltage' (syntax: type,regexp,threshold).",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto SSH"
+        },
+        "1769": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006e9",
+            "varname": "paloalto_ssh_ha_unknown_sync_status",
+            "caption": "[NX] Centreon PaloAlto ssh ha unknown sync status",
+            "description": "Define the conditions to match for the status to be UNKNOWN (default: ''). Special variables: %{enabled}, %{status}",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto SSH"
+        },
+        "1770": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006ea",
+            "varname": "paloalto_ssh_ha_warning_sync_status",
+            "caption": "[NX] Centreon PaloAlto ssh ha warning sync status",
+            "description": "Define the conditions to match for the status to be WARNING (default: ''). Special variables: %{enabled}, %{status}",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto SSH"
+        },
+        "1771": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006eb",
+            "varname": "paloalto_ssh_ha_critical_sync_status",
+            "caption": "[NX] Centreon PaloAlto ssh ha critical sync status",
+            "description": "Define the conditions to match for the status to be CRITICAL (default: '%{enabled} eq \"yes\" and %{status} ne \"synchronized\"'). Special variables: %{enabled}, %{status}",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto SSH"
+        },
+        "1772": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006ec",
+            "varname": "paloalto_ssh_ha_unknown_member_status",
+            "caption": "[NX] Centreon PaloAlto ssh ha unknown member status",
+            "description": "Define the conditions to match for the status to be UNKNOWN (default: ''). Special variables: %{state}, %{stateLast}",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto SSH"
+        },
+        "1773": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006ed",
+            "varname": "paloalto_ssh_ha_warning_member_status",
+            "caption": "[NX] Centreon PaloAlto ssh ha warning member status",
+            "description": "Define the conditions to match for the status to be WARNING (default: ''). Special variables: %{state}, %{stateLast}",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto SSH"
+        },
+        "1774": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006ee",
+            "varname": "paloalto_ssh_ha_critical_member_status",
+            "caption": "[NX] Centreon PaloAlto ssh ha critical member status",
+            "description": "Define the conditions to match for the status to be CRITICAL (default: '%{state} ne %{stateLast}'). Special variables: %{state}, %{stateLast}",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto SSH"
+        },
+        "1775": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006ef",
+            "varname": "paloalto_ssh_ha_unknown_link_status",
+            "caption": "[NX] Centreon PaloAlto ssh ha unknown link status",
+            "description": "Define the conditions to match for the status to be UNKNOWN (default: ''). Special variables: %{status}",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto SSH"
+        },
+        "1776": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006f0",
+            "varname": "paloalto_ssh_ha_warning_link_status",
+            "caption": "[NX] Centreon PaloAlto ssh ha warning link status",
+            "description": "Define the conditions to match for the status to be WARNING (default: ''). Special variables: %{status}",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto SSH"
+        },
+        "1777": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006f1",
+            "varname": "paloalto_ssh_ha_critical_link_status",
+            "caption": "[NX] Centreon PaloAlto ssh ha critical link status",
+            "description": "Define the conditions to match for the status to be CRITICAL (default: '%{status} ne \"up\"'). Special variables: %{status}",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto SSH"
+        },
+        "1778": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006f2",
+            "varname": "paloalto_ssh_unknown_status",
+            "caption": "[NX] Centreon PaloAlto ssh unknown status",
+            "description": "Define the conditions to match for the status to be UNKNOWN (default: ''). Used by the modes interfaces and ipsec.",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto SSH"
+        },
+        "1779": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006f3",
+            "varname": "paloalto_ssh_system_filter_counters",
+            "caption": "[NX] Centreon PaloAlto ssh system filter counters",
+            "description": "Only display some counters (regexp can be used).",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto SSH"
+        },
+        "1780": {
+            "uuid": "87246f58-974b-4a66-9708-c38b000006f4",
+            "varname": "paloalto_ssh_system_timezone",
+            "caption": "[NX] Centreon PaloAlto ssh system timezone",
+            "description": "Timezone options (default: 'GMT').",
+            "datatype": "Icinga\\Module\\Director\\DataType\\DataTypeString",
+            "format": null,
+            "settings": {
+                "visibility": "visible"
+            },
+            "category": "[NX] Centreon plugin PaloAlto SSH"
         },
         "1752": {
             "uuid": "87246f58-974b-4a66-9708-c38b000006d8",
