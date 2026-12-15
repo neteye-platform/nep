@@ -237,23 +237,7 @@
                     "value": "$nx_centreon_qnap_storage_warning$"
                 }
             },
-            "fields": [
-                {
-                    "datafield_id": 3806,
-                    "is_required": "n",
-                    "var_filter": null
-                },
-                {
-                    "datafield_id": 1398,
-                    "is_required": "n",
-                    "var_filter": null
-                },
-                {
-                    "datafield_id": 3809,
-                    "is_required": "n",
-                    "var_filter": null
-                }
-            ],
+            "fields": [],
             "imports": [
                 "nx-ct-centreon-plugin-snmp",
                 "nx-ct-centreon-plugin-retention",
