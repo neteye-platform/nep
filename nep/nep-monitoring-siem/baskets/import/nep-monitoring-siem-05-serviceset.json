@@ -1424,28 +1424,6 @@
                 }
             }
         },
-        "nx-ss-neteye-endpoint-apm-server-state": {
-            "assign_filter": "host.vars.nx_enable_nep_ss=true&!\"nx-ss-neteye-endpoint-apm-server-state\"=host.vars.nx_nep_ss_to_exclude&(\"apm-server\"=host.vars.neteye_local_services)",
-            "description": "Service Set providing common monitoring for APM Server on NetEye",
-            "object_name": "nx-ss-neteye-endpoint-apm-server-state",
-            "object_type": "template",
-            "services": [
-                {
-                    "fields": [],
-                    "imports": [
-                        "nx-st-agentless-apm-server-check",
-                        "nx-st-type-custom"
-                    ],
-                    "object_name": "APM Server Status",
-                    "object_type": "object",
-                    "uuid": "33fe0107-3c61-4b47-be99-23d46d150e4f",
-                    "vars": {
-                        "nx_is_infrastructural": "y"
-                    }
-                }
-            ],
-            "uuid": "050e6707-c979-42b5-9997-8a845fe07bbf"
-        },
         "nx-ss-neteye-endpoint-logstash-state": {
             "assign_filter": "host.vars.nx_enable_nep_ss=true&!\"nx-ss-neteye-endpoint-logstash-state\"=host.vars.nx_nep_ss_to_exclude&\"logstash\"=host.vars.neteye_local_services",
             "description": "Service Set providing common monitoring for Logstash Service on NetEye",

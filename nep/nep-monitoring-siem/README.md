@@ -10,7 +10,6 @@ monitoring of:
 * Filebeat forwarding agents
 * Kibana response time and task manager
 * Elastic Agent and Elastic Endpoint status via Fleet API
-* APM Server availability
 * Elastic dataset ingestion status and transforms
 * Elastic Watchers and Blockchain (EBP) integrity checks
 
@@ -97,7 +96,6 @@ The Package contains the following Director Objects.
 | Director Command | `nx-c-check-logstash-queue` | No | `baskets/import/nep-monitoring-siem-02-command.json` |
 | Director Command | `nx-c-check_elastic_ingest_status` | No | `baskets/import/nep-monitoring-siem-02-command.json` |
 | Director Command | `nx-c-check-elastic-agent-status` | No | `baskets/import/nep-monitoring-siem-02-command.json` |
-| Director Command | `nx-c-check-apm-server-status` | No | `baskets/import/nep-monitoring-siem-02-command.json` |
 | Director Command | `nx-c-check-elastic-endpoint-status` | No | `baskets/import/nep-monitoring-siem-02-command.json` |
 | Director Command | `nx-c-fleet-agent-status` | No | `baskets/import/nep-monitoring-siem-02-command.json` |
 | Director Command | `nx-c-endpoint-agent-status` | No | `baskets/import/nep-monitoring-siem-02-command.json` |
@@ -118,7 +116,6 @@ The Package contains the following Director Objects.
 | Director Service Template | `nx-st-agent-logstash-events` | No | baskets/import/nep-monitoring-siem-04-service.json |
 | Director Service Template | `nx-st-agent-logstash-neteye` | No | baskets/import/nep-monitoring-siem-04-service.json |
 | Director Service Template | `nx-st-agent-logstash-queue` | No | baskets/import/nep-monitoring-siem-04-service.json |
-| Director Service Template | `nx-st-agentless-apm-server-check` | No | baskets/import/nep-monitoring-siem-04-service.json |
 | Director Service Template | `nx-st-agentless-elastic-agent-check` | No | baskets/import/nep-monitoring-siem-04-service.json |
 | Director Service Template | `nx-st-agentless-elastic-dataset-object` | No | baskets/import/nep-monitoring-siem-04-service.json |
 | Director Service Template | `nx-st-agentless-elastic-dataset-status` | No | baskets/import/nep-monitoring-siem-04-service.json |
@@ -137,7 +134,6 @@ The Package contains the following Director Objects.
 | Director Service Set | `nx-ss-agent-windows-elastic-agent-state` | No | baskets/import/nep-monitoring-siem-05-serviceset.json |
 | Director Service Set | `nx-ss-agent-windows-elastic-endpoint-state` | No | baskets/import/nep-monitoring-siem-05-serviceset.json |
 | Director Service Set | `nx-ss-elastic-blockchain-extras` | No | baskets/import/nep-monitoring-siem-05-serviceset.json |
-| Director Service Set | `nx-ss-neteye-endpoint-apm-server-state` | No | baskets/import/nep-monitoring-siem-05-serviceset.json |
 | Director Service Set | `nx-ss-neteye-endpoint-elastic-agent-extras` | No | baskets/import/nep-monitoring-siem-05-serviceset.json |
 | Director Service Set | `nx-ss-neteye-endpoint-elastic-agent-state` | No | baskets/import/nep-monitoring-siem-05-serviceset.json |
 | Director Service Set | `nx-ss-neteye-endpoint-elastic-state` | No | baskets/import/nep-monitoring-siem-05-serviceset.json |
@@ -191,7 +187,6 @@ at the next NEP Package update_:
 * `nx-st-agent-logstash-neteye` - Logstash check template pre-configured for the
   NetEye local Logstash instance
 * `nx-st-agent-logstash-queue` - Logstash persistent queue size check template
-* `nx-st-agentless-apm-server-check` - APM Server status check via Fleet API (agentless)
 * `nx-st-agentless-elastic-agent-check` - Elastic Agent status check via Fleet
   API (agentless)
 * `nx-st-agentless-elastic-dataset-object` - Elastic dataset object check (agentless)
@@ -242,9 +237,6 @@ at the next NEP Package update_:
 * `nx-ss-elastic-blockchain-extras` - Extra monitoring for Elastic Blockchain
   (EBP) on EBP-enabled hosts
   * Elastic Blockchain Check
-* `nx-ss-neteye-endpoint-apm-server-state` - Monitoring for APM Server on NetEye
-  endpoints
-  * APM Server Status
 * `nx-ss-neteye-endpoint-elastic-agent-extras` - Extra monitoring for Elastic
   Agent on NetEye endpoints
   * Elasticsearch Current ESTABLISHED Connection
@@ -331,7 +323,6 @@ at the next NEP Package update_:
 | `nx-c-check-logstash-queue` | `/neteye/shared/monitoring/plugins/check_logstash_queue.sh` |
 | `nx-c-check_elastic_ingest_status` | `/neteye/shared/monitoring/plugins/check_elastic_ingest_status.py` |
 | `nx-c-check-elastic-agent-status` | `/neteye/shared/monitoring/plugins/check_elastic_agent_status.sh` |
-| `nx-c-check-apm-server-status` | `/neteye/shared/monitoring/plugins/check_apm_server_status.sh` |
 | `nx-c-check-elastic-endpoint-status` | `/neteye/shared/monitoring/plugins/check_elastic_endpoint_status.sh` |
 | `nx-c-fleet-agent-status` | `/neteye/shared/monitoring/plugins/fleet-agent-status.sh` |
 | `nx-c-endpoint-agent-status` | `/neteye/shared/monitoring/plugins/endpoint-agent-status.sh` |
