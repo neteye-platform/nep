@@ -25,7 +25,7 @@ spec:
     - name: shared-workspace
       volumeClaimTemplate:
         spec:
-          storageClassName: ocs-storagecluster-cephfs-sing-rep
+          # No storageClassName: each cluster serves ReadWriteMany from its default class
           volumeMode: Filesystem
           accessModes:
             - ReadWriteMany
