@@ -65,7 +65,7 @@ cargo clippy --all-targets --all-features -- -D warnings
 The full RPM build requires a compatible NetEye/RPM build environment and is
 not part of the local validation commands.
 
-## Modify an existing NEP
+## Modify an existing NEP TEST
 
 1. Read the NEP's `README.md` and `prerequisites.ini`.
 2. Inspect the baskets, plugins, setup scripts, custom files, and dashboards
