@@ -25,7 +25,6 @@ spec:
     - name: shared-workspace
       volumeClaimTemplate:
         spec:
-          # No storageClassName: each cluster serves ReadWriteMany from its default class
           volumeMode: Filesystem
           accessModes:
             - ReadWriteMany
