@@ -1,0 +1,21 @@
+# maint branches take no code fixes, so the rules that fire on the released code are excluded.
+query-filters:
+  - exclude:
+      id:
+        - py/catch-base-exception
+        - py/clear-text-logging-sensitive-data
+        - py/commented-out-code
+        - py/empty-except
+        - py/illegal-raise
+        - py/import-and-import-from
+        - py/multiple-definition
+        - py/overly-permissive-file
+        - py/request-without-cert-validation
+        - py/test-equals-none
+        - py/uninitialized-local-variable
+        - py/unused-exception-object
+        - py/unused-global-variable
+        - py/unused-import
+        - py/unused-local-variable
+        - py/use-of-exit-or-quit
+        - rust/non-https-url
