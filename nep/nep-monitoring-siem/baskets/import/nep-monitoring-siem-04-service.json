@@ -766,25 +766,6 @@
                 "es_hostname": "$host.name$"
             }
         },
-        "nx-st-agentless-apm-server-check": {
-            "check_command": "nx-c-check-apm-server-status",
-            "fields": [
-                {
-                    "datafield_id": 448,
-                    "is_required": "y",
-                    "var_filter": null
-                }
-            ],
-            "imports": [
-                "nx-st-agentless"
-            ],
-            "object_name": "nx-st-agentless-apm-server-check",
-            "object_type": "template",
-            "zone": "master",
-            "vars": {
-                "es_hostname": "$host.name$"
-            }
-        },
         "nx-st-agentless-elastic-endpoint-check": {
             "check_command": "nx-c-check-elastic-endpoint-status",
             "fields": [

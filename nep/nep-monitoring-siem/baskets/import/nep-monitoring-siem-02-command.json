@@ -423,24 +423,6 @@
             "object_type": "object",
             "timeout": "10"
         },
-        "nx-c-check-apm-server-status": {
-            "arguments": {
-                "-H": {
-                    "description": "Elastic Agent Hostname",
-                    "value": "$es_hostname$"
-                },
-                "-f": {
-                    "description": "JSON file path",
-                    "value": "$kb_json_file$"
-                }
-            },
-            "command": "PluginContribDir + /check_apm_server_status.sh",
-            "fields": [],
-            "methods_execute": "PluginCheck",
-            "object_name": "nx-c-check-apm-server-status",
-            "object_type": "object",
-            "timeout": "10"
-        },
         "nx-c-check-elastic-endpoint-status": {
             "arguments": {
                 "-H": {
