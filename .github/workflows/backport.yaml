@@ -8,5 +8,5 @@ permissions: write-all
 
 jobs:
   backport:
-    uses: neteye-platform/repo-commons/.github/workflows/backport.yaml@4b2f38584433ee4a456ee8e34f2eb4e65b9ec98b # main
+    uses: neteye-platform/repo-commons/.github/workflows/backport.yaml@1de0740745498f496ccd6f49518d70b27681b29a # main
     secrets: inherit
